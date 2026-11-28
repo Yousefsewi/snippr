@@ -14,6 +14,7 @@ import { SUPPORT_EMAIL } from '@/lib/site'
 import FeatureExplorer from '@/components/feature-explorer'
 import WhySnippr from '@/components/why-snippr'
 import WhyChoose from '@/components/why-choose'
+import FinalCta from '@/components/final-cta'
 import ClaimLink from '@/components/claim-link'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
@@ -1170,6 +1171,9 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
 
       {/* ══ APP INTEREST CTA ══ */}
       <AppInterestCTA serif={serif.className} lng={lng} />
+
+      {/* ══ FINAL CALL TO ACTION: glass card over a waving chrome ribbon ══ */}
+      <FinalCta lng={lng} />
 
       {/* ══ FOOTER (cinematic mega) ══ */}
       <footer
