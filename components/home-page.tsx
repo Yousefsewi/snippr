@@ -64,6 +64,9 @@ const SHOW_HERO_CUBE = true
 
 // "Why choose Snippr?" comparison table (components/why-choose.tsx). Hidden at the owner's request.
 const SHOW_WHY_CHOOSE = false
+
+// Final call to action with the chrome ribbon (components/final-cta.tsx). Hidden at the owner's request.
+const SHOW_FINAL_CTA = false
 // three.js is big: load the cube only in the browser, after the page itself
 const ParticleCube = dynamic(() => import("@/components/ParticleCube"), { ssr: false })
 
@@ -1173,7 +1176,7 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
       <AppInterestCTA serif={serif.className} lng={lng} />
 
       {/* ══ FINAL CALL TO ACTION: glass card over a waving chrome ribbon ══ */}
-      <FinalCta lng={lng} />
+      {SHOW_FINAL_CTA && <FinalCta lng={lng} />}
 
       {/* ══ FOOTER (cinematic mega) ══ */}
       <footer
