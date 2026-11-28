@@ -60,6 +60,9 @@ const SHOW_HERO_ART = false
 
 // Dotted 3D cube next to the big headline (components/ParticleCube.tsx). Wide screens only.
 const SHOW_HERO_CUBE = true
+
+// "Why choose Snippr?" comparison table (components/why-choose.tsx). Hidden at the owner's request.
+const SHOW_WHY_CHOOSE = false
 // three.js is big: load the cube only in the browser, after the page itself
 const ParticleCube = dynamic(() => import("@/components/ParticleCube"), { ssr: false })
 
@@ -1092,7 +1095,7 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
       <WhySnippr lng={lng} />
 
       {/* ══ WHY CHOOSE SNIPPR (comparison table) ══ */}
-      <WhyChoose lng={lng} />
+      {SHOW_WHY_CHOOSE && <WhyChoose lng={lng} />}
 
       {/* ══ BEFORE / AFTER ══ */}
       <section className="py-28 px-6" style={{ background: 'transparent' }}>
