@@ -13,6 +13,7 @@ import { Rocket, Link2, Share2, CalendarCheck } from 'lucide-react'
 import { SUPPORT_EMAIL } from '@/lib/site'
 import FeatureExplorer from '@/components/feature-explorer'
 import WhySnippr from '@/components/why-snippr'
+import WhyChoose from '@/components/why-choose'
 import ClaimLink from '@/components/claim-link'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
@@ -1089,6 +1090,9 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
 
       {/* ══ WHY SNIPPR (what makes us different) ══ */}
       <WhySnippr lng={lng} />
+
+      {/* ══ WHY CHOOSE SNIPPR (comparison table) ══ */}
+      <WhyChoose lng={lng} />
 
       {/* ══ BEFORE / AFTER ══ */}
       <section className="py-28 px-6" style={{ background: 'transparent' }}>

@@ -13,3 +13,4 @@ export const inter = localFont({ src: '../app/fonts/inter.woff2', weight: '600 9
 export const playfair = localFont({ src: '../app/fonts/playfair-display.woff2', weight: '500 700', display: 'swap' })
 export const outfit = localFont({ src: '../app/fonts/outfit.woff2', weight: '400 700', display: 'swap' })
 export const nunito = localFont({ src: '../app/fonts/nunito.woff2', weight: '600 900', display: 'swap' })
+export const oswald = localFont({ src: '../app/fonts/oswald.ttf', weight: '200 700', display: 'swap' })
