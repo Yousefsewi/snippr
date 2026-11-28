@@ -6,11 +6,11 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Copy, HelpCircle, Mail, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, UserRound, BookOpen, Check, Copy, HelpCircle, Mail, type LucideIcon } from 'lucide-react'
 import { SUPPORT_EMAIL } from '@/lib/site'
 import { useStored, useClientValue, writeStored } from '@/lib/use-stored'
 import { TRIAL_DAYS } from '@/lib/legal'
-import HalftonePhoto from '@/components/halftone-photo'
+import HalftoneFigures from '@/components/halftone-figures'
 
 type Lng = 'tr' | 'nl' | 'en' | 'ar' | 'de'
 type Topic = 'account' | 'bookings' | 'billing' | 'idea' | 'other'
@@ -22,7 +22,9 @@ const T = {
     emailT: 'E-posta', emailD: 'Bize doğrudan e-posta gönder.', copy: 'Kopyala', copied: 'Kopyalandı', write: 'Yaz',
     helpT: 'Yardım merkezi', helpD: 'Adım adım rehberler ve ipuçları.', faqT: 'Sık sorulan sorular', faqD: 'Ödeme, planlar ve daha fazlası.', open: 'Aç',
     formT: 'Bize mesaj gönder', formD: 'Formu doldur, mesajın doğrudan destek ekibimize gelsin.',
-    leftT: "Dükkânını en çok ne yavaşlatıyor, anlat.", leftD: "Hiçbir şey ödemeden Snippr'ı seninle birlikte kurarız. Dükkânına uygun değilse bunu hemen söyleriz.",
+    leftT: "Dükkânını en çok", leftT2: "ne yavaşlatıyor, anlat.", leftD: "Hiçbir şey ödemeden Snippr'ı seninle birlikte kurarız. Dükkânına uygun değilse bunu hemen söyleriz.",
+    first: "Ad", last: "Soyad", shop: "Dükkân adı", size: "Dükkân büyüklüğü", sizes: ["Sadece ben","2–5 kişi","6 ve üzeri"],
+    p1: "Devam ederek bilgilerinin ", p2: "Snippr Gizlilik Politikası", p3: "’na uygun işlenmesini kabul edersin.",
     name: 'Adın', email: 'E-posta adresin', topic: 'Konu', message: 'Mesajın', messagePh: 'Ne oldu, nasıl yardımcı olabiliriz?',
     topics: { account: 'Hesabım', bookings: 'Randevular', billing: 'Ödeme ve planlar', idea: 'Öneri', other: 'Diğer' } as Record<Topic, string>,
     send: 'Gönder', sending: 'Gönderiliyor…', sentT: 'Mesajın ulaştı!', sentD: 'En kısa sürede e-postana cevap vereceğiz.', another: 'Yeni mesaj yaz',
@@ -36,7 +38,9 @@ const T = {
     emailT: 'E-mail', emailD: 'Mail ons rechtstreeks.', copy: 'Kopiëren', copied: 'Gekopieerd', write: 'Mailen',
     helpT: 'Helpcentrum', helpD: 'Stap-voor-stap uitleg en tips.', faqT: 'Veelgestelde vragen', faqD: 'Betalingen, abonnementen en meer.', open: 'Openen',
     formT: 'Stuur ons een bericht', formD: 'Vul het formulier in en je bericht komt direct bij ons supportteam.',
-    leftT: "Vertel ons wat je zaak vertraagt.", leftD: "We zetten Snippr samen met je op voordat je iets betaalt. Past het niet bij je zaak, dan zeggen we dat meteen.",
+    leftT: "Vertel ons wat je", leftT2: "zaak het meest vertraagt.", leftD: "We zetten Snippr samen met je op voordat je iets betaalt. Past het niet bij je zaak, dan zeggen we dat meteen.",
+    first: "Voornaam", last: "Achternaam", shop: "Naam van je zaak", size: "Grootte van je zaak", sizes: ["Alleen ik","2–5 mensen","6 of meer"],
+    p1: "Door verder te gaan ga je ermee akkoord dat je gegevens worden verwerkt volgens het ", p2: "privacybeleid van Snippr", p3: ".",
     name: 'Je naam', email: 'Je e-mailadres', topic: 'Onderwerp', message: 'Je bericht', messagePh: 'Wat is er gebeurd en hoe kunnen we helpen?',
     topics: { account: 'Mijn account', bookings: 'Afspraken', billing: 'Betaling & abonnementen', idea: 'Idee', other: 'Overig' } as Record<Topic, string>,
     send: 'Versturen', sending: 'Bezig met versturen…', sentT: 'Je bericht is verstuurd!', sentD: 'We antwoorden zo snel mogelijk per e-mail.', another: 'Nieuw bericht',
@@ -50,7 +54,9 @@ const T = {
     emailT: 'Email', emailD: 'Email us directly.', copy: 'Copy', copied: 'Copied', write: 'Write',
     helpT: 'Help center', helpD: 'Step-by-step guides and tips.', faqT: 'FAQ', faqD: 'Payments, plans and more.', open: 'Open',
     formT: 'Send us a message', formD: 'Fill in the form and your message goes straight to our support team.',
-    leftT: "Tell us what slows your shop down.", leftD: "We set Snippr up with you before you pay anything. If it isn't right for your shop, we'll tell you straight away.",
+    leftT: "Tell us what’s slowing", leftT2: "your shop down.", leftD: "We set Snippr up with you before you pay anything. If it isn't right for your shop, we'll tell you straight away.",
+    first: "First name", last: "Last name", shop: "Shop name", size: "Shop size", sizes: ["Just me","2–5 people","6 or more"],
+    p1: "By continuing, you accept that your data will be processed in line with ", p2: "Snippr’s Privacy Policy", p3: ".",
     name: 'Your name', email: 'Your email', topic: 'Topic', message: 'Your message', messagePh: 'What happened, and how can we help?',
     topics: { account: 'My account', bookings: 'Bookings', billing: 'Payments & plans', idea: 'Idea', other: 'Other' } as Record<Topic, string>,
     send: 'Send', sending: 'Sending…', sentT: 'Message sent!', sentD: 'We’ll reply by email as soon as we can.', another: 'Write another',
@@ -64,7 +70,9 @@ const T = {
     emailT: 'البريد الإلكتروني', emailD: 'راسلنا مباشرة عبر البريد.', copy: 'نسخ', copied: 'تم النسخ', write: 'اكتب',
     helpT: 'مركز المساعدة', helpD: 'أدلة خطوة بخطوة ونصائح.', faqT: 'الأسئلة الشائعة', faqD: 'الدفع والخطط والمزيد.', open: 'افتح',
     formT: 'أرسل لنا رسالة', formD: 'املأ النموذج وستصل رسالتك مباشرة إلى فريق الدعم.',
-    leftT: "أخبرنا ما الذي يبطئ محلك.", leftD: "نجهّز Snippr معك قبل أن تدفع أي شيء. وإن لم يكن مناسبًا لمحلك، نخبرك بذلك فورًا.",
+    leftT: "أخبرنا ما الذي", leftT2: "يبطئ محلك أكثر.", leftD: "نجهّز Snippr معك قبل أن تدفع أي شيء. وإن لم يكن مناسبًا لمحلك، نخبرك بذلك فورًا.",
+    first: "الاسم الأول", last: "اسم العائلة", shop: "اسم المحل", size: "حجم المحل", sizes: ["أنا فقط","2–5 أشخاص","6 أو أكثر"],
+    p1: "بالمتابعة، توافق على معالجة بياناتك وفق ", p2: "سياسة الخصوصية لدى Snippr", p3: ".",
     name: 'اسمك', email: 'بريدك الإلكتروني', topic: 'الموضوع', message: 'رسالتك', messagePh: 'ماذا حدث، وكيف يمكننا مساعدتك؟',
     topics: { account: 'حسابي', bookings: 'المواعيد', billing: 'الدفع والخطط', idea: 'اقتراح', other: 'أخرى' } as Record<Topic, string>,
     send: 'إرسال', sending: 'جارٍ الإرسال…', sentT: 'تم إرسال رسالتك!', sentD: 'سنردّ عليك عبر البريد الإلكتروني في أقرب وقت.', another: 'اكتب رسالة جديدة',
@@ -78,7 +86,9 @@ const T = {
     emailT: 'E-Mail', emailD: 'Schreib uns direkt.', copy: 'Kopieren', copied: 'Kopiert', write: 'Schreiben',
     helpT: 'Hilfe-Center', helpD: 'Anleitungen Schritt für Schritt und Tipps.', faqT: 'FAQ', faqD: 'Zahlungen, Tarife und mehr.', open: 'Öffnen',
     formT: 'Schick uns eine Nachricht', formD: 'Füll das Formular aus, deine Nachricht geht direkt an unser Support-Team.',
-    leftT: "Erzähl uns, was deinen Laden ausbremst.", leftD: "Wir richten Snippr mit dir ein, bevor du etwas zahlst. Passt es nicht zu deinem Laden, sagen wir es dir sofort.",
+    leftT: "Erzähl uns, was deinen", leftT2: "Laden am meisten bremst.", leftD: "Wir richten Snippr mit dir ein, bevor du etwas zahlst. Passt es nicht zu deinem Laden, sagen wir es dir sofort.",
+    first: "Vorname", last: "Nachname", shop: "Name deines Ladens", size: "Größe deines Ladens", sizes: ["Nur ich","2–5 Personen","6 oder mehr"],
+    p1: "Wenn du fortfährst, akzeptierst du, dass deine Daten gemäß der ", p2: "Datenschutzerklärung von Snippr", p3: " verarbeitet werden.",
     name: 'Dein Name', email: 'Deine E-Mail', topic: 'Thema', message: 'Deine Nachricht', messagePh: 'Was ist passiert, und wie können wir helfen?',
     topics: { account: 'Mein Konto', bookings: 'Termine', billing: 'Zahlungen und Tarife', idea: 'Idee', other: 'Sonstiges' } as Record<Topic, string>,
     send: 'Senden', sending: 'Wird gesendet…', sentT: 'Nachricht gesendet!', sentD: 'Wir antworten so schnell wie möglich per E-Mail.', another: 'Noch eine schreiben',
@@ -92,7 +102,7 @@ const LANG_NAMES: Record<Lng, string> = { tr: 'Türkçe', nl: 'Nederlands', en: 
 const FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif"
 const ease = [0.22, 1, 0.36, 1] as const
 // filled grey fields without borders, like the form card's look
-const filled = 'w-full rounded-[6px] bg-[#efeeeb] px-4 py-[15px] text-[16px] text-[#1d1d1f] placeholder:text-[#8a8780] outline-none transition focus:bg-[#e8e6e1] focus:ring-2 focus:ring-[#1d1d1f]/15'
+const filled = 'w-full rounded-[3px] bg-[#f1f0ed] px-5 py-[18px] text-[16px] text-[#1d1d1f] placeholder:text-[#8a8780] outline-none transition focus:bg-[#ebe9e5] focus:ring-2 focus:ring-[#1d1d1f]/15'
 
 function Card({ icon: Icon, grad, title, desc, children }: { icon: LucideIcon; grad: string; title: string; desc: string; children: React.ReactNode }) {
   return (
@@ -121,7 +131,7 @@ export default function ContactPage() {
   const dir = lng === 'ar' ? 'rtl' : 'ltr'
 
   const [copied, setCopied] = useState(false)
-  const [f, setF] = useState({ name: '', email: '', topic: 'account' as Topic, message: '', website: '' })
+  const [f, setF] = useState({ first: '', last: '', email: '', shop: '', size: '', topic: 'other' as Topic, message: '', website: '' })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const [sent, setSent] = useState(false)
@@ -131,12 +141,16 @@ export default function ContactPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     setErr('')
-    if (!f.name.trim()) return setErr(t.err.name)
+    if (!f.first.trim()) return setErr(t.err.name)
     if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) return setErr(t.err.email)
     if (f.message.trim().length < 10) return setErr(t.err.message)
     setBusy(true)
     try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...f, lang: lng }) })
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        name: `${f.first.trim()} ${f.last.trim()}`.trim(), email: f.email, topic: f.topic, website: f.website, lang: lng,
+        // shop name and size go at the top of the message, so they reach the support inbox
+        message: [f.shop.trim() && `${t.shop}: ${f.shop.trim()}`, f.size && `${t.size}: ${f.size}`].filter(Boolean).concat(f.message.trim()).join('\n'),
+      }) })
       const j = await res.json().catch(() => ({}))
       if (!res.ok) { setErr(t.err[(j.error as keyof typeof t.err) ?? 'server'] ?? t.err.server); return }
       setSent(true)
@@ -193,15 +207,18 @@ export default function ContactPage() {
 
         {/* message: a cream card with the pitch and a halftone picture, next to the form */}
         <section className="mt-3 grid gap-3 lg:grid-cols-2">
-          <div className="relative flex min-h-[460px] flex-col items-center overflow-hidden rounded-[28px] bg-[#ecebe7] px-7 pt-10 text-center sm:px-10">
+          <div className="relative flex min-h-[620px] flex-col items-center overflow-hidden rounded-[22px] bg-[#ecebe7] px-7 pt-10 text-center sm:px-10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.svg" alt="Snippr" className="h-6 w-auto opacity-90" />
-            <h2 className="mt-8 max-w-[460px] text-[clamp(30px,3.6vw,44px)] leading-[1.05] font-semibold tracking-[-0.035em]" style={{ textWrap: 'balance' }}>{t.leftT}</h2>
+            <h2 className="mt-8 text-[clamp(30px,3.6vw,46px)] leading-[1.06] font-semibold tracking-[-0.04em]">
+              <span className="block text-[#1d1a18]">{t.leftT}</span>
+              <span className="block text-[#4a4440]">{t.leftT2}</span>
+            </h2>
             <p className="mt-4 max-w-[420px] text-[16.5px] leading-relaxed text-[#4b4b50]">{t.leftD}</p>
-            <HalftonePhoto src="/demo/barbershop-cover.webp" step={7} className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] w-full" />
+            <HalftoneFigures className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] w-full" />
           </div>
 
-          <div className="rounded-[28px] border border-[#e3e1dc] bg-[#fbfbfa] p-6 sm:p-9">
+          <div className="rounded-[22px] border border-[#e3e1dc] bg-[#fbfbfa] p-6 sm:p-12">
             <AnimatePresence mode="wait" initial={false}>
               {sent ? (
                 <motion.div key="sent" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="flex min-h-[400px] flex-col items-center justify-center text-center">
@@ -217,29 +234,31 @@ export default function ContactPage() {
                 </motion.div>
               ) : (
                 <motion.form key="form" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} noValidate className="flex flex-col gap-3">
-                  <input value={f.email} onChange={e => setF({ ...f, email: e.target.value })} type="email" maxLength={254} autoComplete="email" dir="ltr" placeholder={`${t.email} *`} aria-label={t.email} className={filled} />
-                  <input value={f.name} onChange={e => setF({ ...f, name: e.target.value })} maxLength={100} autoComplete="name" placeholder={`${t.name} *`} aria-label={t.name} className={filled} />
-                  <div>
-                    <p className="mb-2 mt-1 text-[13.5px] font-medium text-[#6e6e73]">{t.topic}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {(Object.keys(t.topics) as Topic[]).map(k => (
-                        <button type="button" key={k} onClick={() => setF({ ...f, topic: k })} aria-pressed={f.topic === k}
-                          className="rounded-full px-3.5 py-1.5 text-[14px] font-medium transition"
-                          style={f.topic === k ? { background: '#1d1d1f', color: '#fff' } : { background: '#efeeeb', color: '#3a3a3c' }}>
-                          {t.topics[k]}
-                        </button>
-                      ))}
-                    </div>
+                  <div className="relative">
+                    <input value={f.email} onChange={e => setF({ ...f, email: e.target.value })} type="email" maxLength={254} autoComplete="email" dir="ltr" placeholder={`${t.email} *`} aria-label={t.email} className={`${filled} pr-12`} />
+                    <UserRound size={20} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[#3a3633]" aria-hidden />
                   </div>
-                  <textarea value={f.message} onChange={e => setF({ ...f, message: e.target.value })} rows={6} maxLength={3000} placeholder={t.messagePh} aria-label={t.message} className={`${filled} resize-none`} />
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <input value={f.first} onChange={e => setF({ ...f, first: e.target.value })} maxLength={50} autoComplete="given-name" placeholder={`${t.first} *`} aria-label={t.first} className={filled} />
+                    <input value={f.last} onChange={e => setF({ ...f, last: e.target.value })} maxLength={50} autoComplete="family-name" placeholder={t.last} aria-label={t.last} className={filled} />
+                  </div>
+                  <input value={f.shop} onChange={e => setF({ ...f, shop: e.target.value })} maxLength={100} autoComplete="organization" placeholder={t.shop} aria-label={t.shop} className={filled} />
+                  <div className="relative">
+                    <select value={f.size} onChange={e => setF({ ...f, size: e.target.value })} aria-label={t.size} className={`${filled} appearance-none pr-12 ${f.size ? '' : 'text-[#8a8780]'}`}>
+                      <option value="">{t.size}</option>
+                      {t.sizes.map(o => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                    <ChevronDown size={18} className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[#6e6a66]" aria-hidden />
+                  </div>
+                  <textarea value={f.message} onChange={e => setF({ ...f, message: e.target.value })} rows={5} maxLength={3000} placeholder={t.messagePh} aria-label={t.message} className={`${filled} resize-none`} />
                   {/* hidden from people; bots fill it in */}
                   <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.website} onChange={e => setF({ ...f, website: e.target.value })}
                     className="absolute h-0 w-0 opacity-0" style={{ left: -9999 }} name="website" />
                   {err && <p className="text-[14px] font-medium text-[#ff3b30]">{err}</p>}
-                  <button type="submit" disabled={busy} className="mt-3 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-[6px] bg-[#1f1a17] text-[16px] font-semibold text-white transition hover:bg-black disabled:opacity-50">
+                  <button type="submit" disabled={busy} className="mt-5 inline-flex h-[60px] w-full items-center justify-center gap-2 rounded-[3px] bg-[#1f1715] text-[17px] font-semibold text-white transition hover:bg-black disabled:opacity-50">
                     {busy ? t.sending : t.send} <ArrowRight size={17} className="rtl:-scale-x-100" />
                   </button>
-                  <p className="text-[13px] text-[#8e8e93]">{t.privacy} <Link href="/privacy" className="underline underline-offset-2">{t.privacyLink}</Link></p>
+                  <p className="text-[13px] leading-relaxed text-[#6e6a66]">{t.p1}<Link href="/privacy" className="underline underline-offset-2">{t.p2}</Link>{t.p3}</p>
                 </motion.form>
               )}
             </AnimatePresence>
