@@ -13,7 +13,7 @@ import { MousePointerClick, Bell, Mail, TrendingUp, Check, CalendarDays, Gift, Q
 import type { SiteLng as Lng } from '@/lib/site-lang'
 import { TRIAL_DAYS } from '@/lib/legal'
 
-const COPY: Record<Lng, {
+export const COPY: Record<Lng, {
   eyebrow: string; title: string; body: string; cta: string
   cards: { title: string; desc: string; steps: [string, string, string] }[]
 }> = {
