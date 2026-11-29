@@ -3,6 +3,7 @@
 // Hidden preview (not linked, not indexed): three new designs for the four "how it works" cards,
 // so the owner can pick one before it replaces the cards on the homepage.
 
+import { createContext, useContext } from 'react'
 import { Bell, Check, MapPin, Mail, QrCode, TrendingUp } from 'lucide-react'
 import { COPY } from '@/components/feature-accordion'
 import { useSiteLng } from '@/lib/use-site-lng'
@@ -17,7 +18,7 @@ const MINI = {
   tr: { now: 'şimdi', newB: 'Yeni randevu · Cmt 14:30', who: 'Saç kesimi · Ali', ok: 'Onaylandı', date: 'Cmt 6 Ara · 14:30', addr: 'Kerkstraat 12, Assen' },
   ar: { now: 'الآن', newB: 'حجز جديد · السبت 14:30', who: 'قص شعر · علي', ok: 'تم التأكيد', date: 'السبت 6 ديسمبر · 14:30', addr: 'Kerkstraat 12, Assen' },
 }
-let M = MINI.en
+const MiniCtx = createContext(MINI.en)
 
 // ── small product pictures, one per card ──
 const Slots = ({ dark }: { dark?: boolean }) => (
@@ -28,20 +29,20 @@ const Slots = ({ dark }: { dark?: boolean }) => (
     ))}
   </div>
 )
-const Notice = () => (
+const Notice = () => { const M = useContext(MiniCtx); return (
   <div className="rounded-[16px] bg-white/85 p-3.5 shadow-[0_10px_30px_-14px_rgba(30,60,110,0.45)]">
     <div className="flex items-center gap-2 text-[11.5px] text-[#6e6e73]"><span className="flex h-5 w-5 items-center justify-center rounded-[6px] bg-[#1d1d1f] text-white"><Bell size={11} /></span>Snippr · {M.now}</div>
     <div className="mt-1.5 text-[14px] font-semibold text-[#1d1d1f]">{M.newB}</div>
     <div className="text-[12.5px] text-[#6e6e73]">{M.who}</div>
   </div>
-)
-const Ticket = () => (
+) }
+const Ticket = () => { const M = useContext(MiniCtx); return (
   <div className="rounded-[16px] bg-white/90 p-4 shadow-[0_10px_30px_-14px_rgba(140,40,70,0.4)]">
     <div className="flex items-center justify-between text-[12px] text-[#6e6e73]"><span className="flex items-center gap-1.5"><Mail size={13} /> {M.ok}</span><Check size={15} className="text-[#248a3d]" /></div>
     <div className="mt-2 text-[22px] font-bold tracking-[-0.02em] text-[#1d1d1f]">{M.date}</div>
     <div className="mt-1 flex items-center gap-1.5 text-[12.5px] text-[#6e6e73]"><MapPin size={13} /> {M.addr}</div>
   </div>
-)
+) }
 const Growth = () => (
   <div className="flex items-end gap-3">
     <div className="flex h-[92px] flex-1 items-end gap-1.5">
@@ -126,7 +127,6 @@ function Option3({ cards }: { cards: Card[] }) {
 
 export default function CardsPreview() {
   const lng = useSiteLng()
-  M = MINI[lng]
   const cards = COPY[lng].cards as Card[]
   const block = (n: number, name: string, el: React.ReactNode) => (
     <section className="mt-14">
@@ -135,6 +135,7 @@ export default function CardsPreview() {
     </section>
   )
   return (
+    <MiniCtx.Provider value={MINI[lng]}>
     <main className="min-h-screen bg-[#f3eee7] px-4 py-12 sm:px-8" style={{ colorScheme: 'light' }}>
       <meta name="robots" content="noindex, nofollow" />
       <div className="mx-auto max-w-[1240px]">
@@ -145,5 +146,6 @@ export default function CardsPreview() {
         {block(3, 'Bento: randevu büyük ve koyu, diğerleri renkli', <Option3 cards={cards} />)}
       </div>
     </main>
+    </MiniCtx.Provider>
   )
 }
