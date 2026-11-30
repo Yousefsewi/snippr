@@ -1069,7 +1069,7 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
           <div className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} z-[5] hidden items-end justify-center lg:flex`} style={{ width: '50%' }}>
             <motion.div className="relative flex w-full flex-col items-center pb-[9vh]"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}>
-              <DotPortrait images={['/hero/erkek_1.jpg']} indicators={false} bleed={0.22}
+              <DotPortrait images={['/hero/erkek_1_full.jpg']} indicators={false} bleed={0.22}
                 className="h-[74vh] max-h-[760px] min-h-[420px] w-full text-[#1d1d1f]" interval={0} radius={90}
                 ariaLabel={L(lng as SiteLng, { en: 'Portrait made of dots', nl: 'Portret van stippen', de: 'Porträt aus Punkten', tr: 'Noktalardan portre', ar: 'صورة من نقاط' })} />
               <p className="mt-12 text-[11px] uppercase tracking-[0.22em] text-[#1d1d1f]/45" style={{ fontFamily: 'var(--font-geist-mono), ui-monospace, monospace' }}>
