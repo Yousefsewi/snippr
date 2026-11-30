@@ -13,6 +13,9 @@ import { MousePointerClick, Bell, Mail, TrendingUp, Check, CalendarDays, Gift, Q
 import type { SiteLng as Lng } from '@/lib/site-lang'
 import { TRIAL_DAYS } from '@/lib/legal'
 
+// The four cards (Book, Notify, Confirm, Grow) under the heading. Hidden at the owner's request.
+const SHOW_CARDS = false
+
 export const COPY: Record<Lng, {
   eyebrow: string; title: string; body: string; cta: string
   cards: { title: string; desc: string; steps: [string, string, string] }[]
@@ -232,7 +235,7 @@ export default function FeatureAccordion({ lng }: { lng: Lng }) {
           </Link>
         </div>
 
-        <div className="fa-row" onMouseLeave={() => setActive(null)}>
+        {SHOW_CARDS && (<div className="fa-row" onMouseLeave={() => setActive(null)}>
           {c.cards.map((card, i) => {
             const open = active === i
             return (
@@ -287,7 +290,7 @@ export default function FeatureAccordion({ lng }: { lng: Lng }) {
               </div>
             )
           })}
-        </div>
+        </div>)}
       </div>
     </section>
   )
