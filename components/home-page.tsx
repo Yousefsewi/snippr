@@ -81,7 +81,7 @@ function SideDots({ src, half, label }: { src: string; half: number; label: stri
   return (
     <div className="pointer-events-auto absolute top-1/2 hidden -translate-y-1/2 xl:block" aria-hidden={false}
       style={{ right: 'max(16px, calc(50% - ' + half + 'px - 40px - min(330px, calc(50% - ' + half + 'px - 72px))))', width: 'min(330px, calc(50% - ' + half + 'px - 72px))', aspectRatio: '3 / 4' }}>
-      <DotPortrait images={[src]} indicators={false} interval={0} radius={60} intro={false} className="h-full w-full text-[#1d1d1f]" ariaLabel={label} />
+      <DotPortrait images={[src]} indicators={false} interval={0} radius={60} intro={false} bleed={0.12} className="h-full w-full text-[#1d1d1f]" ariaLabel={label} />
     </div>
   )
 }
@@ -1069,7 +1069,7 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
           <div className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} z-[5] hidden items-end justify-center lg:flex`} style={{ width: '50%' }}>
             <motion.div className="relative flex w-full flex-col items-center pb-[9vh]"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}>
-              <DotPortrait images={['/hero/erkek_1.jpg']} indicators={false}
+              <DotPortrait images={['/hero/erkek_1.jpg']} indicators={false} bleed={0.22}
                 className="h-[74vh] max-h-[760px] min-h-[420px] w-full text-[#1d1d1f]" interval={0} radius={90}
                 ariaLabel={L(lng as SiteLng, { en: 'Portrait made of dots', nl: 'Portret van stippen', de: 'Porträt aus Punkten', tr: 'Noktalardan portre', ar: 'صورة من نقاط' })} />
               <p className="mt-12 text-[11px] uppercase tracking-[0.22em] text-[#1d1d1f]/45" style={{ fontFamily: 'var(--font-geist-mono), ui-monospace, monospace' }}>

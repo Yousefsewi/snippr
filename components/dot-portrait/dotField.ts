@@ -23,6 +23,8 @@ export type DotFieldOptions = {
   strength?: number;
   /** Start with the dots flying in from random positions. Default true. */
   intro?: boolean;
+  /** Empty margin around the face, as a fraction of the canvas (room for scattered dots). Default 0. */
+  pad?: number;
   onChange?: (state: { index: number; scattered: boolean }) => void;
 };
 
@@ -67,9 +69,10 @@ export function createDotField(canvas: HTMLCanvasElement, opts: DotFieldOptions)
   // ---------- image → dot targets ----------
   function buildFace(img: HTMLImageElement): Face {
     const ar = img.naturalWidth / img.naturalHeight;
-    let dw = W, dh = W / ar;
-    if (dh > H) { dh = H; dw = H * ar; }
-    const ox = (W - dw) / 2, oy = H - dh; // bottom-aligned, like a hero cut-out
+    const pad = opts.pad ?? 0, iw = W * (1 - 2 * pad), ih = H * (1 - 2 * pad);
+    let dw = iw, dh = iw / ar;
+    if (dh > ih) { dh = ih; dw = ih * ar; }
+    const ox = (W - dw) / 2, oy = H * pad + ih - dh; // bottom-aligned inside the padded box
     const sp = opts.spacing ?? Math.max(4, Math.min(8, dw / 95));
     const cols = Math.max(1, Math.floor(dw / sp)), rows = Math.max(1, Math.floor(dh / sp));
     const off = document.createElement('canvas');
@@ -87,6 +90,10 @@ export function createDotField(canvas: HTMLCanvasElement, opts: DotFieldOptions)
       let dark = Math.min(1, Math.max(0, (1 - lum - 0.06) / 0.9));
       dark = Math.pow(dark, 1.5);
       if (dark < 0.035) continue;
+      // feather the photo's borders: dots thin out and shrink toward every edge, so no straight line shows
+      const feather = Math.max(3, Math.min(cols, rows) * 0.11);
+      const e = Math.min(i, cols - 1 - i, j, rows - 1 - j) / feather;
+      if (e < 1) { if (Math.random() > e * e * 1.15) continue; dark *= 0.5 + e * 0.5; }
       xs.push(ox + (i + 0.5) * sx); ys.push(oy + (j + 0.5) * sy);
       rs.push(Math.max(0.5, maxR * Math.sqrt(dark)));
     }
@@ -201,9 +208,9 @@ export function createDotField(canvas: HTMLCanvasElement, opts: DotFieldOptions)
       vx[i] = (vx[i] + ax) * damp;
       vy[i] = (vy[i] + ay) * damp;
       px[i] += vx[i]; py[i] += vy[i];
-      if (scattered) { // bounce off the edges
-        if (px[i] < 2) { px[i] = 2; vx[i] = Math.abs(vx[i]) * 0.5; } else if (px[i] > W - 2) { px[i] = W - 2; vx[i] = -Math.abs(vx[i]) * 0.5; }
-        if (py[i] < 2) { py[i] = 2; vy[i] = Math.abs(vy[i]) * 0.5; } else if (py[i] > H - 2) { py[i] = H - 2; vy[i] = -Math.abs(vy[i]) * 0.5; }
+      if (scattered) { // no hard walls: dots that drift off the canvas are gently pulled back
+        if (px[i] < -20) vx[i] += 0.08; else if (px[i] > W + 20) vx[i] -= 0.08;
+        if (py[i] < -20) vy[i] += 0.08; else if (py[i] > H + 20) vy[i] -= 0.08;
       }
       pr[i] += (tr[i] - pr[i]) * 0.12;
     }
@@ -214,14 +221,24 @@ export function createDotField(canvas: HTMLCanvasElement, opts: DotFieldOptions)
     ctx.clearRect(0, 0, W, H);
     const c = typeof opts.color === 'function' ? opts.color() : (opts.color ?? '#0b0b0b');
     ctx.fillStyle = c;
-    ctx.beginPath();
-    for (let i = 0; i < N; i++) {
-      const r = pr[i];
-      if (r < 0.2) continue;
-      ctx.moveTo(px[i] + r, py[i]);
-      ctx.arc(px[i], py[i], r, 0, 6.2832);
+    // dots fade out near the canvas border (4 opacity bands), so nothing is cut off by a straight edge
+    const edge = Math.max(24, Math.min(W, H) * 0.12);
+    for (let band = 0; band < 4; band++) {
+      const lo = band / 4, hi = (band + 1) / 4;
+      ctx.globalAlpha = band === 3 ? 1 : (band + 0.5) / 4;
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const r = pr[i];
+        if (r < 0.2) continue;
+        const d = Math.min(px[i], W - px[i], py[i], H - py[i]) / edge;
+        const a = d >= 1 ? 1 : d <= 0 ? 0 : d;
+        if (band === 3 ? a < lo : (a < lo || a >= hi)) continue;
+        ctx.moveTo(px[i] + r, py[i]);
+        ctx.arc(px[i], py[i], r, 0, 6.2832);
+      }
+      ctx.fill();
     }
-    ctx.fill();
+    ctx.globalAlpha = 1;
   }
 
   function wake() {
