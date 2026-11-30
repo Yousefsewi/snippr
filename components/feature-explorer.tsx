@@ -285,7 +285,7 @@ export default function FeatureExplorer({ lng }: { lng: Lng }) {
   return (
     <section className="feature-explorer relative overflow-hidden px-5 py-20 md:px-10 lg:py-28">
       {/* colour wash, faded at the top and bottom so it melts into the page */}
-      <div aria-hidden className="pointer-events-none absolute inset-0"
+      <div aria-hidden className="fx-wash pointer-events-none absolute inset-0"
         style={{ background: 'linear-gradient(180deg, #eef3ee 0%, #f3f1e9 40%, #fbeedd 70%, #eef6dc 100%)', maskImage: 'linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent)' }} />
       <div className={SHOW_PICTURES ? "relative mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16" : "relative mx-auto max-w-[760px]"}>
 
