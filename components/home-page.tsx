@@ -150,10 +150,6 @@ const GLASS_ICON: React.CSSProperties = {
   backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
   boxShadow: 'inset 0 1px 0 #fff, 0 6px 18px rgba(30,30,60,0.10)',
 }
-const HERO_CTA_DARK: React.CSSProperties = {
-  background: '#1d1d1f', color: '#ffffff', border: '1px solid rgba(255,255,255,0.12)',
-  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 28px rgba(29,29,31,0.25)',
-}
 const GLASS_BUTTON_HOVER = 'linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.12) 100%)'
 
 /* ─── Footer helpers (cinematic mega menu) ─── */
@@ -1029,17 +1025,15 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }}
             className="flex items-center gap-4 pointer-events-auto"
           >
-            <Link href="/register" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold transition-all"
-              style={SHOW_HERO_VIDEO ? { ...GLASS_BUTTON, color: '#ffffff' } : HERO_CTA_DARK}
-              onMouseEnter={(e) => { e.currentTarget.style.background = SHOW_HERO_VIDEO ? GLASS_BUTTON_HOVER : '#000000' }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = (SHOW_HERO_VIDEO ? GLASS_BUTTON.background : HERO_CTA_DARK.background) as string }}>
-              {c.getStarted}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            {/* "liquid glass" buttons (styles in globals.css → .lg-btn): dark glass and clear glass */}
+            <Link href="/register" className="lg-btn lg-dark inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-semibold">
+              <span className="relative z-[2] inline-flex items-center gap-2">
+                {c.getStarted}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="rtl:-scale-x-100"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
             </Link>
-            {/* second button: sign up (plain, light) */}
-            <Link href="/register" className="inline-flex items-center rounded-full px-7 py-3.5 text-[15px] font-semibold text-[#1d1d1f] transition-colors hover:bg-white"
-              style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(29,29,31,0.12)' }}>
-              {L(lng, { en: 'Sign up', nl: 'Registreren', de: 'Registrieren', tr: 'Kayıt ol', ar: 'إنشاء حساب' })}
+            <Link href="/register" className="lg-btn lg-clear inline-flex items-center rounded-full px-7 py-3.5 text-[15px] font-semibold">
+              <span className="relative z-[2]">{L(lng, { en: 'Sign up', nl: 'Registreren', de: 'Registrieren', tr: 'Kayıt ol', ar: 'إنشاء حساب' })}</span>
             </Link>
           </motion.div>
         </div>
