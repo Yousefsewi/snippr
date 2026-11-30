@@ -75,6 +75,17 @@ const ParticleCube = dynamic(() => import("@/components/ParticleCube"), { ssr: f
 // dotted portraits (components/dot-portrait), browser only
 const DotPortrait = dynamic(() => import('@/components/dot-portrait/DotPortrait'), { ssr: false })
 
+// A dotted portrait in the empty space beside a centred card (wide screens only).
+// `half` = half the card's width in px, so the portrait never covers the card.
+function SideDots({ src, half, label }: { src: string; half: number; label: string }) {
+  return (
+    <div className="pointer-events-auto absolute top-1/2 hidden -translate-y-1/2 xl:block" aria-hidden={false}
+      style={{ right: 'max(16px, calc(50% - ' + half + 'px - 40px - min(330px, calc(50% - ' + half + 'px - 72px))))', width: 'min(330px, calc(50% - ' + half + 'px - 72px))', aspectRatio: '3 / 4' }}>
+      <DotPortrait images={[src]} indicators={false} interval={0} radius={60} intro={false} className="h-full w-full text-[#1d1d1f]" ariaLabel={label} />
+    </div>
+  )
+}
+
 function HeroArt({ lng }: { lng: string }) {
   const glass: React.CSSProperties = {
     background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(18px) saturate(160%)', WebkitBackdropFilter: 'blur(18px) saturate(160%)',
@@ -848,11 +859,12 @@ function StatsSection({ lng }: { lng: Lng }) {
   )
 }
 
-function AppInterestCTA({ serif, lng }: { serif: string; lng: Lng }) {
+function AppInterestCTA({ serif, lng, aside }: { serif: string; lng: Lng; aside?: React.ReactNode }) {
   const [yes, setYes] = useState(false)
   const c = LC[lng]
   return (
-    <section className="py-24 px-6 text-center" style={{ background: 'transparent' }}>
+    <section className="relative py-24 px-6 text-center" style={{ background: 'transparent' }}>
+      {aside}
       <div className="glass-card max-w-2xl mx-auto rounded-[32px] px-8 py-14">
         <p className="text-[12px] font-semibold uppercase tracking-[0.12em] mb-4" style={{ color: 'rgba(0,0,0,0.4)' }}>{c.appTag}</p>
         <h2 className={`${serif} mb-4`} style={{ fontSize: 'clamp(30px, 5vw, 52px)', fontWeight: 800, letterSpacing: '-0.03em', color: '#0a0a0a' }}>
@@ -1057,8 +1069,8 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
           <div className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} z-[5] hidden items-end justify-center lg:flex`} style={{ width: '50%' }}>
             <motion.div className="relative flex w-full flex-col items-center pb-[9vh]"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}>
-              <DotPortrait images={['/hero/kadin_2.jpg', '/hero/erkek_1.jpg', '/hero/kadin_1.jpg', '/hero/erkek_2.jpg']}
-                className="h-[74vh] max-h-[760px] min-h-[420px] w-full text-[#1d1d1f]" interval={6000} radius={90}
+              <DotPortrait images={['/hero/erkek_1.jpg']} indicators={false}
+                className="h-[74vh] max-h-[760px] min-h-[420px] w-full text-[#1d1d1f]" interval={0} radius={90}
                 ariaLabel={L(lng as SiteLng, { en: 'Portrait made of dots', nl: 'Portret van stippen', de: 'Porträt aus Punkten', tr: 'Noktalardan portre', ar: 'صورة من نقاط' })} />
               <p className="mt-12 text-[11px] uppercase tracking-[0.22em] text-[#1d1d1f]/45" style={{ fontFamily: 'var(--font-geist-mono), ui-monospace, monospace' }}>
                 {L(lng as SiteLng, { en: 'Move over it · tap to scatter', nl: 'Beweeg erover · tik om te verspreiden', de: 'Darüber fahren · tippen zum Zerstreuen', tr: 'Üzerinde gezin · dağıtmak için dokun', ar: 'مرّر فوقها · اضغط للتفريق' })}
@@ -1123,6 +1135,7 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
 
       {/* ══ BEFORE / AFTER ══ */}
       <section className="relative py-28 px-6" style={{ background: 'transparent' }}>
+        {heroArt === 'dots' && <SideDots src="/hero/kadin_2.jpg" half={448} label="Portrait" />}
         <div className="max-w-4xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
@@ -1159,9 +1172,10 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
 
       {/* ══ TRUST + TESTIMONIAL ══ */}
       <section
-        className="px-6 md:px-12 py-16"
+        className="relative px-6 md:px-12 py-16"
         style={{ background: 'transparent' }}
       >
+        {heroArt === 'dots' && <SideDots src="/hero/erkek_2.jpg" half={384} label="Portrait" />}
         <div className="max-w-3xl mx-auto">
           <div className="glass-card rounded-[32px] px-8 py-12 md:px-14 md:py-16 text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] mb-6" style={{ color: '#6e6e73' }}>{c.trustTag}</p>
@@ -1193,7 +1207,7 @@ export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: Si
       </div>
 
       {/* ══ APP INTEREST CTA ══ */}
-      <AppInterestCTA serif={serif.className} lng={lng} />
+      <AppInterestCTA serif={serif.className} lng={lng} aside={heroArt === 'dots' ? <SideDots src="/hero/kadin_1.jpg" half={336} label="Portrait" /> : undefined} />
 
       {/* ══ FINAL CALL TO ACTION: glass card over a waving chrome ribbon ══ */}
       {SHOW_FINAL_CTA && <FinalCta lng={lng} />}
