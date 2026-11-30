@@ -72,6 +72,8 @@ const SHOW_FINAL_CTA = false
 const PAGE_BG = 'sky' as 'sky' | 'sand'
 // three.js is big: load the cube only in the browser, after the page itself
 const ParticleCube = dynamic(() => import("@/components/ParticleCube"), { ssr: false })
+// dotted portraits (components/dot-portrait), browser only
+const DotPortrait = dynamic(() => import('@/components/dot-portrait/DotPortrait'), { ssr: false })
 
 function HeroArt({ lng }: { lng: string }) {
   const glass: React.CSSProperties = {
@@ -885,7 +887,7 @@ function AppInterestCTA({ serif, lng }: { serif: string; lng: Lng }) {
 // The homepage. On "/" it follows the visitor's chosen or browser language; on /nl, /de, /tr
 // and /ar (app/[lang] pages) the language is fixed by the address, so the server sends that
 // language and search engines can index it.
-export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
+export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: SiteLng; heroArt?: 'cube' | 'dots' }) {
   const saved = useStored('snippr-lang')
   const browserLng = useClientValue(browserSiteLng, 'en' as SiteLng)
   const lng: Lng = fixedLng ?? (isSiteLng(saved) ? saved : browserLng)
@@ -1050,8 +1052,23 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
         {/* ── Cloud artwork on the right (wide screens) ── */}
         {SHOW_HERO_ART && <HeroArt lng={lng} />}
 
+        {/* ── Dotted portraits on the right (preview only for now): dots flee the pointer, tap scatters, faces morph ── */}
+        {heroArt === 'dots' && (
+          <div className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} z-[5] hidden items-end justify-center lg:flex`} style={{ width: '50%' }}>
+            <motion.div className="relative flex w-full flex-col items-center pb-[9vh]"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}>
+              <DotPortrait images={['/hero/kadin_2.jpg', '/hero/erkek_1.jpg', '/hero/kadin_1.jpg', '/hero/erkek_2.jpg']}
+                className="h-[74vh] max-h-[760px] min-h-[420px] w-full text-[#1d1d1f]" interval={6000} radius={90}
+                ariaLabel={L(lng as SiteLng, { en: 'Portrait made of dots', nl: 'Portret van stippen', de: 'Porträt aus Punkten', tr: 'Noktalardan portre', ar: 'صورة من نقاط' })} />
+              <p className="mt-12 text-[11px] uppercase tracking-[0.22em] text-[#1d1d1f]/45" style={{ fontFamily: 'var(--font-geist-mono), ui-monospace, monospace' }}>
+                {L(lng as SiteLng, { en: 'Move over it · tap to scatter', nl: 'Beweeg erover · tik om te verspreiden', de: 'Darüber fahren · tippen zum Zerstreuen', tr: 'Üzerinde gezin · dağıtmak için dokun', ar: 'مرّر فوقها · اضغط للتفريق' })}
+              </p>
+            </motion.div>
+          </div>
+        )}
+
         {/* ── Dotted 3D cube on the right (wide screens) — dots move away from the mouse ── */}
-        {SHOW_HERO_CUBE && (
+        {SHOW_HERO_CUBE && heroArt === 'cube' && (
           // Arabic reads right to left: the headline sits on the right, so the cube moves to the left
           <div aria-hidden className={`pointer-events-none absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} z-[5] hidden items-center justify-center pt-16 lg:flex`} style={{ width: '54%' }}>
             <motion.div className="flex flex-col items-center"
