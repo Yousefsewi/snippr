@@ -1102,7 +1102,10 @@ export default function HomePage({ fixedLng }: { fixedLng?: SiteLng }) {
       {SHOW_WHY_CHOOSE && <WhyChoose lng={lng} />}
 
       {/* ══ BEFORE / AFTER ══ */}
-      <section className="py-28 px-6" style={{ background: 'transparent' }}>
+      <section className="relative py-28 px-6" style={{ background: 'transparent' }}>
+        {/* decorative etching in purple ink (Rembrandt, 1631, public domain) in the empty space left of the card; wide screens only */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/engraving-old-man.webp" alt="" aria-hidden loading="lazy" className="pointer-events-none absolute top-[190px] hidden select-none xl:block" style={{ left: 'max(16px, calc(50% - 448px - 30px - min(440px, calc(50% - 500px))))', width: 'min(440px, calc(50% - 500px))' }} />
         <div className="max-w-4xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
