@@ -62,7 +62,7 @@ export const DotPortrait = forwardRef<DotPortraitHandle, Props>(function DotPort
 
   // the face's lower part melts away; the band is measured inside the (bled) canvas
   const p = bleed / (1 + 2 * bleed), stop = (q: number) => `${((p + (1 - 2 * p) * q) * 100).toFixed(1)}%`
-  const fade = `linear-gradient(to bottom, #000 ${stop(0.7)}, transparent ${stop(1)})`
+  const fade = `linear-gradient(to bottom, #000 ${stop(0.88)}, transparent ${stop(1)})`
 
   return (
     <div ref={wrap} className={className} style={{ position: 'relative', ...style }}>
