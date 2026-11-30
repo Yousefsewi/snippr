@@ -718,7 +718,7 @@ function GlassBackdrop({ image, accent, plain = false, children }: { image: stri
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
         .glass-input::placeholder{color:rgba(var(--ink),0.6)}
-        .glass-input:focus{border-color:rgba(var(--ink),0.6)!important;background:rgba(var(--ink),0.16)!important}
+        .glass-input:focus{background:transparent!important;box-shadow:none!important}.glass-input:-webkit-autofill,.glass-input:-webkit-autofill:hover,.glass-input:-webkit-autofill:focus{-webkit-text-fill-color:var(--fg);caret-color:var(--fg);-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s ease-out 0s}
         [dir=rtl] .ios-chev{display:inline-block;scale:-1 1}
         .glass-scroll{scrollbar-width:none}
         .glass-scroll::-webkit-scrollbar{display:none}
@@ -800,7 +800,7 @@ function IosField({ icon: Icon, label, value, onChange, placeholder, type = 'tex
     <label style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 14px', color: 'var(--fg)', cursor: 'text' }}>
       <span style={ICON_TILE}><Icon size={17} strokeWidth={1.75} /></span>
       <span style={{ fontSize: 15.5, width: 64, flexShrink: 0 }}>{label}</span>
-      <input className="glass-input" type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
+      <input className="glass-input" type={type} spellCheck={false} autoCorrect="off" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
         style={{ flex: 1, minWidth: 0, background: 'transparent', border: 'none', outline: 'none', color: 'var(--fg)', fontSize: 15.5, textAlign: 'right', padding: '6px 0', fontFamily: 'inherit' }} />
     </label>
   )
