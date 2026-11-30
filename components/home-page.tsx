@@ -899,7 +899,7 @@ function AppInterestCTA({ serif, lng, aside }: { serif: string; lng: Lng; aside?
 // The homepage. On "/" it follows the visitor's chosen or browser language; on /nl, /de, /tr
 // and /ar (app/[lang] pages) the language is fixed by the address, so the server sends that
 // language and search engines can index it.
-export default function HomePage({ fixedLng, heroArt = 'cube' }: { fixedLng?: SiteLng; heroArt?: 'cube' | 'dots' }) {
+export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: SiteLng; heroArt?: 'cube' | 'dots' }) {
   const saved = useStored('snippr-lang')
   const browserLng = useClientValue(browserSiteLng, 'en' as SiteLng)
   const lng: Lng = fixedLng ?? (isSiteLng(saved) ? saved : browserLng)
