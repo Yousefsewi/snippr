@@ -68,8 +68,8 @@ const SHOW_WHY_CHOOSE = false
 // Final call to action with the chrome ribbon (components/final-cta.tsx). Hidden at the owner's request.
 const SHOW_FINAL_CTA = false
 
-// Page background: 'sky' = soft blue clouds with film grain (globals.css → .bg-sky), 'sand' = the older cream wash.
-const PAGE_BG = 'sky' as 'sky' | 'sand'
+// Page background: 'white' = plain white (globals.css → .bg-plain), 'sky' = soft blue clouds with film grain (globals.css → .bg-sky), 'sand' = the older cream wash.
+const PAGE_BG = 'white' as 'white' | 'sky' | 'sand'
 // three.js is big: load the cube only in the browser, after the page itself
 const ParticleCube = dynamic(() => import("@/components/ParticleCube"), { ssr: false })
 // dotted portraits (components/dot-portrait), browser only
@@ -926,7 +926,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
       dir={isRTL ? 'rtl' : 'ltr'}
       lang={lng}
       style={{ background: '#0a0a0a' }}
-      className={`editorial-site editorial-dark w-full overflow-x-hidden ${PAGE_BG === 'sky' ? 'bg-sky' : ''}`}
+      className={`editorial-site editorial-dark w-full overflow-x-hidden ${PAGE_BG === 'sky' ? 'bg-sky' : PAGE_BG === 'white' ? 'bg-plain' : ''}`}
     >
 
       {/* ══ HERO ══ */}
@@ -951,7 +951,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
         </div>
         ) : (
         /* no video: a few large, blurred colour glows on the wash give the hero depth (the sky background brings its own) */
-        PAGE_BG === 'sky' ? null : <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" style={HERO_FADE_MASK} aria-hidden>
+        PAGE_BG !== 'sand' ? null : <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" style={HERO_FADE_MASK} aria-hidden>
           <div className="absolute rounded-full" style={{ width: 620, height: 620, left: '-8%', top: '8%', background: 'radial-gradient(circle, rgba(196,164,124,0.45), transparent 65%)', filter: 'blur(40px)' }} />
           <div className="absolute rounded-full" style={{ width: 560, height: 560, right: '-6%', top: '18%', background: 'radial-gradient(circle, rgba(147,197,253,0.45), transparent 65%)', filter: 'blur(40px)' }} />
           <div className="absolute rounded-full" style={{ width: 480, height: 480, left: '40%', top: '38%', background: 'radial-gradient(circle, rgba(244,114,182,0.26), transparent 65%)', filter: 'blur(40px)' }} />

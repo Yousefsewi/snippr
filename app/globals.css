@@ -333,3 +333,9 @@ body {
 }
 /* on the sky background the feature explorer's own cream wash is not needed */
 .editorial-site.bg-sky .fx-wash { display: none; }
+
+/* Homepage plain background: clean white from top to bottom, nothing else. */
+.editorial-site.bg-plain {
+  background: #ffffff !important;
+}
+.editorial-site.bg-plain .fx-wash { display: none; }
