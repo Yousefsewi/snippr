@@ -67,6 +67,8 @@ const SHOW_WHY_CHOOSE = false
 
 // Final call to action with the chrome ribbon (components/final-cta.tsx). Hidden at the owner's request.
 const SHOW_FINAL_CTA = false
+// 'Questions?' FAQ block on the homepage. Off: the FAQ lives on its own page (/faq), links point there.
+const SHOW_FAQ = false
 
 // Page background: 'white' = plain white (globals.css → .bg-plain), 'sky' = soft blue clouds with film grain (globals.css → .bg-sky), 'sand' = the older cream wash.
 const PAGE_BG = 'white' as 'white' | 'sky' | 'sand'
@@ -185,8 +187,8 @@ function FooterHead({ title, serif }: { title: string; serif: string }) {
 // Where each footer item points. Items not listed here (social accounts) stay "#" until real URLs exist.
 const FOOTER_HREFS: Record<string, string> = {
   'Barbershops': '/register', 'Hair salons': '/register', 'Beauty salons': '/register', 'Get started': '/register',
-  'Online Booking': '#how', 'Calendar': '#how', 'Notifications': '#how', 'Confirmation emails': '#faq',
-  'Opening hours': '#faq', 'Working hours': '#faq', 'Booking link': '#how', 'QR code': '#how',
+  'Online Booking': '#how', 'Calendar': '#how', 'Notifications': '#how', 'Confirmation emails': '/faq',
+  'Opening hours': '/faq', 'Working hours': '/faq', 'Booking link': '#how', 'QR code': '#how',
   'Pricing': '/pricing', 'About': '/about', 'FAQ': '/faq', 'Help & support': '/help', 'Contact': '/contact', 'Privacy': '/privacy', 'Terms': '/terms', 'Imprint': '/imprint', 'DPA': '/dpa', 'Cookie settings': '#cookie-settings',
 }
 
@@ -973,7 +975,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
               {[
                 { label: c.nav.how,     href: '#how' },
                 { label: c.nav.pricing, href: '/pricing' },
-                { label: c.nav.faq,     href: '#faq' },
+                { label: c.nav.faq,     href: SHOW_FAQ ? '#faq' : '/faq' },
                 { label: c.nav.about,   href: '/about' },
                 { label: c.nav.help,    href: '/help' },
               ].map(({ label, href }) =>
@@ -1202,9 +1204,11 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
       <ClaimLink lng={lng} />
 
       {/* ══ FAQ ══ */}
+      {SHOW_FAQ && (
       <div id="faq" className="scroll-mt-24">
         <FAQ serif={playfair.className} lng={lng} />
       </div>
+      )}
 
       {/* ══ APP INTEREST CTA ══ */}
       <AppInterestCTA serif={serif.className} lng={lng} aside={heroArt === 'dots' ? <SideDots src="/hero/kadin_1.jpg" half={336} label="Portrait" /> : undefined} />
