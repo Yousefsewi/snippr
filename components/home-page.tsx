@@ -16,6 +16,7 @@ import WhySnippr from '@/components/why-snippr'
 import WhyChoose from '@/components/why-choose'
 import FinalCta from '@/components/final-cta'
 import ClaimLink from '@/components/claim-link'
+import FaqList from '@/components/faq-list'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
 import LangCurrencyPicker from '@/components/lang-currency-picker'
@@ -513,6 +514,10 @@ const FAQ_DATA_AR: Record<string, { q: string; a: string }[]> = {
 
 type Lng = SiteLng
 const FAQ_BY_LANG: Record<Lng, Record<string, { q: string; a: string }[]>> = { en: FAQ_DATA, tr: FAQ_DATA_TR, nl: FAQ_DATA_NL, de: FAQ_DATA_DE, ar: FAQ_DATA_AR }
+
+// The homepage FAQ shows a short pick: [category index, question index] (same order in every language).
+const FAQ_PICK: [number, number][] = [[2, 0], [0, 2], [0, 1], [1, 0], [2, 1], [0, 3]]
+const faqPick = (lng: Lng) => { const cats = Object.values(FAQ_BY_LANG[lng]); return FAQ_PICK.map(([c, q]) => cats[c][q]) }
 
 // Landing copy (English, Dutch, German, Turkish, Arabic)
 const LC: Record<Lng, {
@@ -1209,6 +1214,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
         <FAQ serif={playfair.className} lng={lng} />
       </div>
       )}
+      <FaqList items={faqPick(lng)} lng={lng} />
 
       {/* ══ APP INTEREST CTA ══ */}
       <AppInterestCTA serif={serif.className} lng={lng} aside={heroArt === 'dots' ? <SideDots src="/hero/kadin_1.jpg" half={336} label="Portrait" /> : undefined} />
