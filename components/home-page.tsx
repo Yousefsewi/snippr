@@ -1125,6 +1125,9 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
 
       {/* Page story, top to bottom: welcome → quick facts → how it works → every feature →
            what makes us different → old way vs Snippr → promise → questions → app interest */}
+      {/* ══ RULES REWRITTEN (big stat + collage cards), right under the hero ══ */}
+      <RulesRewritten lng={lng} />
+
       {/* ══ STATS ══ */}
       <StatsSection lng={lng} />
 
@@ -1137,9 +1140,6 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
 
       {/* ══ WHY SNIPPR (what makes us different) ══ */}
       <WhySnippr lng={lng} />
-
-      {/* ══ RULES REWRITTEN (big stat + collage cards) ══ */}
-      <RulesRewritten lng={lng} />
 
       {/* ══ WHY CHOOSE SNIPPR (comparison table) ══ */}
       {SHOW_WHY_CHOOSE && <WhyChoose lng={lng} />}
