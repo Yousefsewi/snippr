@@ -17,6 +17,7 @@ import WhyChoose from '@/components/why-choose'
 import FinalCta from '@/components/final-cta'
 import ClaimLink from '@/components/claim-link'
 import FaqList from '@/components/faq-list'
+import RulesRewritten from '@/components/rules-rewritten'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
 import LangCurrencyPicker from '@/components/lang-currency-picker'
@@ -1136,6 +1137,9 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
 
       {/* ══ WHY SNIPPR (what makes us different) ══ */}
       <WhySnippr lng={lng} />
+
+      {/* ══ RULES REWRITTEN (big stat + collage cards) ══ */}
+      <RulesRewritten lng={lng} />
 
       {/* ══ WHY CHOOSE SNIPPR (comparison table) ══ */}
       {SHOW_WHY_CHOOSE && <WhyChoose lng={lng} />}
