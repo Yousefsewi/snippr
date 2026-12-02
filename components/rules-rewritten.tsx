@@ -101,7 +101,7 @@ const COPY: Record<Lng, Copy> = {
   },
 }
 
-const INTERVAL = 4500
+const INTERVAL = 2500
 
 export default function RulesRewritten({ lng }: { lng: Lng }) {
   const c = COPY[lng] ?? COPY.en
