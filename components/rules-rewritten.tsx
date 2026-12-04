@@ -3,7 +3,7 @@
 // "The rules of booking, rewritten": serif heading + one big stat on the left (it changes every few
 // seconds, dots below pick one), and a row of tall cards on the right that runs off the screen edge.
 // Each card has a halftone paper-collage drawing (public/collage/*.webp, our own) and a short text.
-// The dots, the auto-play and scrolling the cards all move together.
+// The dots, the auto-play and scrolling the cards all move together; the row loops forever.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { notoSerif } from '@/lib/fonts'
@@ -101,55 +101,87 @@ const COPY: Record<Lng, Copy> = {
   },
 }
 
-const INTERVAL = 2500
+const INTERVAL = 5000 // time each card stays before moving on
 
+// The cards are drawn three times in a row and we always sit in the middle copy. Moving on past the
+// last card goes forward into the next copy (never rewinds), then we quietly jump back by one copy.
 export default function RulesRewritten({ lng }: { lng: Lng }) {
   const c = COPY[lng] ?? COPY.en
-  const [active, setActive] = useState(0)
+  const n = c.stats.length
+  const [pos, setPos] = useState(n) // index into the tripled row
+  const active = ((pos % n) + n) % n
   const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
   const track = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const inView = useInView(root, { amount: 0.4 }) // only auto-play while the section is on screen
-  const fromScroll = useRef(false)
+  const skipScroll = useRef(false) // pos changed without needing the row to move
   const lockUntil = useRef(0) // ignore scroll events caused by our own smooth scrolling
-  const n = c.stats.length
+  const first = useRef(true)
 
   // auto-play (stops while hovered, and for people who prefer less motion)
   useEffect(() => {
     if (paused || reduce || !inView) return
-    const id = setTimeout(() => setActive(a => (a + 1) % n), INTERVAL)
+    const id = setTimeout(() => setPos(p => p + 1), INTERVAL)
     return () => clearTimeout(id)
-  }, [active, paused, reduce, n, inView])
+  }, [pos, paused, reduce, inView])
 
-  // move the card row to the active card (not when the change came from the user scrolling it)
+  const leftOf = (i: number) => (track.current?.children[i] as HTMLElement | undefined)?.getBoundingClientRect().left ?? 0
+
+  // jump (without animation) from copy 1 or 3 back into the middle copy; looks identical
+  const recenter = (p: number) => {
+    const el = track.current
+    if (!el || (p >= n && p < 2 * n)) return
+    const to = p < n ? p + n : p - n
+    el.scrollLeft += leftOf(to) - leftOf(p)
+    skipScroll.current = true
+    setPos(to)
+  }
+
+  // move the card row to the current card
   useEffect(() => {
     const el = track.current
     if (!el) return
-    if (fromScroll.current) { fromScroll.current = false; return }
-    const card = el.children[active] as HTMLElement | undefined
+    if (skipScroll.current) { skipScroll.current = false; return }
+    const card = el.children[pos] as HTMLElement | undefined
     if (!card) return
     // measured on screen, so it works whatever the padding/offset parent and in right-to-left too
     const rtl = getComputedStyle(el).direction === 'rtl'
     const er = el.getBoundingClientRect(), cr = card.getBoundingClientRect()
     const pad = parseFloat(getComputedStyle(el)[rtl ? 'paddingRight' : 'paddingLeft']) || 0
     const left = el.scrollLeft + (rtl ? (cr.right - er.right + pad) : (cr.left - er.left - pad))
+    const instant = reduce || first.current
+    first.current = false
     lockUntil.current = Date.now() + 1100
-    el.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' })
-  }, [active, reduce])
+    el.scrollTo({ left, behavior: instant ? 'auto' : 'smooth' })
+    const id = setTimeout(() => recenter(pos), instant ? 0 : 1100)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos, reduce])
+
+  // dots: go the short way round to the chosen card
+  const goTo = (i: number) => {
+    let d = i - active
+    if (d > n / 2) d -= n
+    if (d < -n / 2) d += n
+    setPos(p => p + d)
+  }
 
   // the user scrolls or swipes the cards → follow with the stat + dots
   const onScroll = () => {
     const el = track.current
     if (!el || Date.now() < lockUntil.current) return
     const box = el.getBoundingClientRect()
+    const rtl = getComputedStyle(el).direction === 'rtl'
     let best = 0, bestD = Infinity
     Array.from(el.children).forEach((ch, i) => {
       const r = (ch as HTMLElement).getBoundingClientRect()
-      const d = Math.abs((getComputedStyle(el).direction === 'rtl' ? box.right - r.right : r.left - box.left))
+      const d = Math.abs(rtl ? box.right - r.right : r.left - box.left)
       if (d < bestD) { bestD = d; best = i }
     })
-    if (best !== active) { fromScroll.current = true; setActive(best) }
+    if (best >= n && best < 2 * n) {
+      if (best !== pos) { skipScroll.current = true; setPos(best) }
+    } else recenter(best)
   }
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const handleScroll = () => {
@@ -186,7 +218,7 @@ export default function RulesRewritten({ lng }: { lng: Lng }) {
             <div className="mt-8 flex items-center gap-2" role="tablist" aria-label={c.title}>
               {c.stats.map((st, i) => (
                 <button key={i} type="button" role="tab" aria-selected={i === active} aria-label={st.n}
-                  onClick={() => setActive(i)}
+                  onClick={() => goTo(i)}
                   className="group flex h-6 items-center">
                   <span className="block h-[5px] rounded-full transition-all duration-500"
                     style={{ width: i === active ? 20 : 5, background: i === active ? '#24140f' : 'rgba(36,20,15,0.28)' }} />
@@ -199,14 +231,14 @@ export default function RulesRewritten({ lng }: { lng: Lng }) {
         {/* right: cards running off the screen edge */}
         <div ref={track} onScroll={handleScroll}
           className="flex snap-x snap-mandatory scroll-px-6 md:scroll-px-12 lg:scroll-ps-0 gap-6 overflow-x-auto px-6 pb-2 md:px-12 lg:ps-0 lg:pe-[30vw] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {c.cards.map((card, i) => (
-            <article key={i} className="flex aspect-[0.95] w-[82vw] max-w-[545px] shrink-0 snap-start flex-col rounded-[6px] p-8 sm:w-[60vw] lg:w-[34vw] lg:p-8"
+          {[...c.cards, ...c.cards, ...c.cards].map((card, i) => (
+            <article key={i} aria-hidden={i < n || i >= 2 * n || undefined} className="flex aspect-[0.95] w-[82vw] max-w-[545px] shrink-0 snap-start flex-col rounded-[6px] p-8 sm:w-[60vw] lg:w-[34vw] lg:p-8"
               style={{ background: '#fcf8f6', boxShadow: 'inset 0 0 0 1px rgba(36,20,15,0.035)' }}>
               <div className="relative flex flex-1 items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/collage/${IMG[i]}.webp`} alt="" loading="lazy" draggable={false}
+                <img src={`/collage/${IMG[i % n]}.webp`} alt="" loading="lazy" draggable={false}
                   className="h-auto w-[72%] max-w-[330px] select-none transition-transform duration-700"
-                  style={{ transform: i === active ? 'scale(1) rotate(0deg)' : 'scale(0.94) rotate(-2deg)' }} />
+                  style={{ transform: i === pos ? 'scale(1) rotate(0deg)' : 'scale(0.94) rotate(-2deg)' }} />
               </div>
               <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#24140f]">{card.h}</h3>
               <p className="mt-3 max-w-[420px] text-[15.5px] leading-[1.6] text-[#5a4a44]">{card.p}</p>
