@@ -4,6 +4,7 @@
 // Honest to our policy: only necessary storage is in use. Analytics and marketing are
 // listed but marked "not in use"; the choice is saved for if they're ever added.
 import { useEffect, useState, useSyncExternalStore } from "react"
+import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { readConsent, saveConsent, OPEN_COOKIE_SETTINGS } from "@/lib/consent"
 
@@ -146,7 +147,7 @@ export default function CookieConsent() {
                   <h2 id="cookie-title" className="text-[22px] font-bold tracking-[-0.01em]">{t.title}</h2>
                   <p className="mt-3 text-[14px] leading-relaxed text-[#3a3a3c]">
                     {t.body}{" "}
-                    <a href="/privacy#cookies" className="font-medium text-[#7c5cff] hover:underline">{t.policy}</a>.
+                    <Link href="/privacy#cookies" className="font-medium text-[#7c5cff] hover:underline">{t.policy}</Link>.
                   </p>
                   <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
                     <button className={outline} onClick={() => done(false, false)}>{t.necessary}</button>
