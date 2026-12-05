@@ -20,7 +20,7 @@ const COPY: Record<Lng, Copy> = {
       { n: '24/7', t: 'Your booking page stays open, even after closing time' },
       { n: '0', t: 'Phone calls needed for a client to book' },
       { n: '2 min', t: 'To set up your own booking page' },
-      { n: '15 days', t: 'Free on every plan, no card needed' },
+      { n: '€0', t: 'Free during early access, no card needed' },
       { n: '0%', t: 'Commission on your bookings, ever' },
     ],
     cards: [
@@ -37,7 +37,7 @@ const COPY: Record<Lng, Copy> = {
       { n: '7/24', t: 'Randevu sayfan dükkân kapandıktan sonra da açık' },
       { n: '0', t: 'Müşterinin randevu almak için yapması gereken arama' },
       { n: '2 dk', t: 'Kendi randevu sayfanı kurmak için' },
-      { n: '15 gün', t: 'Her planda ücretsiz, kart gerekmez' },
+      { n: '€0', t: 'Erken erişimde ücretsiz, kart gerekmez' },
       { n: '%0', t: 'Randevularından komisyon, hiçbir zaman' },
     ],
     cards: [
@@ -54,7 +54,7 @@ const COPY: Record<Lng, Copy> = {
       { n: '24/7', t: 'Je boekingspagina blijft open, ook na sluitingstijd' },
       { n: '0', t: 'Telefoontjes nodig voor een klant om te boeken' },
       { n: '2 min', t: 'Om je eigen boekingspagina op te zetten' },
-      { n: '15 dagen', t: 'Gratis op elk abonnement, geen kaart nodig' },
+      { n: '€0', t: 'Gratis tijdens vroege toegang, geen kaart nodig' },
       { n: '0%', t: 'Commissie op je afspraken, nooit' },
     ],
     cards: [
@@ -71,7 +71,7 @@ const COPY: Record<Lng, Copy> = {
       { n: '24/7', t: 'Deine Buchungsseite bleibt offen, auch nach Feierabend' },
       { n: '0', t: 'Anrufe, die ein Kunde zum Buchen braucht' },
       { n: '2 Min.', t: 'Um deine eigene Buchungsseite einzurichten' },
-      { n: '15 Tage', t: 'Kostenlos in jedem Tarif, keine Karte nötig' },
+      { n: '0 €', t: 'Kostenlos im frühen Zugang, keine Karte nötig' },
       { n: '0 %', t: 'Provision auf deine Termine, niemals' },
     ],
     cards: [
@@ -88,7 +88,7 @@ const COPY: Record<Lng, Copy> = {
       { n: '24/7', t: 'صفحة حجزك مفتوحة حتى بعد إغلاق المحل' },
       { n: '0', t: 'مكالمات يحتاجها العميل ليحجز' },
       { n: '2 د', t: 'لإعداد صفحة الحجز الخاصة بك' },
-      { n: '15 يومًا', t: 'مجانًا في كل الخطط، بدون بطاقة' },
+      { n: '€0', t: 'مجانًا خلال الوصول المبكر، بدون بطاقة' },
       { n: '0%', t: 'عمولة على حجوزاتك، أبدًا' },
     ],
     cards: [

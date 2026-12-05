@@ -7,7 +7,6 @@ import { writeStored } from '@/lib/use-stored'
 import LangCurrencyPicker from '@/components/lang-currency-picker'
 import { useSiteLng } from '@/lib/use-site-lng'
 import type { SiteLng } from '@/lib/site-lang'
-import { TRIAL_DAYS } from '@/lib/legal'
 
 type Lng = SiteLng
 
@@ -32,9 +31,9 @@ const T = {
       ['Barbers first', 'Everything we build, we build for barbers — not for us.'],
       ['Built with you', 'We listen to the barbers using Snippr and build what they actually ask for.'],
     ],
-    stats: [[`${TRIAL_DAYS} days`, 'free trial'], ['24/7', 'online booking'], ['0%', 'commission on bookings'], ['2 min', 'to set up']],
-    ctaTitle: 'Join Snippr', ctaSub: `Start taking online bookings today. ${TRIAL_DAYS} days free, no credit card needed.`,
-    ctaStart: `Try ${TRIAL_DAYS} days free`, ctaContact: 'Talk to us',
+    stats: [['€0', 'during early access'], ['24/7', 'online booking'], ['0%', 'commission on bookings'], ['2 min', 'to set up']],
+    ctaTitle: 'Join Snippr', ctaSub: `Start taking online bookings today. Free during early access, no card needed.`,
+    ctaStart: 'Start free', ctaContact: 'Talk to us',
   },
   tr: {
     back: 'Ana sayfa', eyebrow: 'SNIPPR HAKKINDA',
@@ -56,9 +55,9 @@ const T = {
       ['Önce berber', 'Yaptığımız her şeyi kendimiz için değil, berberler için yapıyoruz.'],
       ['Seninle birlikte', 'Snippr kullanan berberleri dinliyor, gerçekten istediklerini yapıyoruz.'],
     ],
-    stats: [[`${TRIAL_DAYS} gün`, 'ücretsiz deneme'], ['7/24', 'online randevu'], ['%0', 'randevu komisyonu'], ['2 dk', 'kurulum süresi']],
-    ctaTitle: 'Snippr’a katıl', ctaSub: `Bugün online randevu almaya başla. ${TRIAL_DAYS} gün ücretsiz, kredi kartı gerekmez.`,
-    ctaStart: `${TRIAL_DAYS} gün ücretsiz dene`, ctaContact: 'Bize yaz',
+    stats: [['€0', 'erken erişimde'], ['7/24', 'online randevu'], ['%0', 'randevu komisyonu'], ['2 dk', 'kurulum süresi']],
+    ctaTitle: 'Snippr’a katıl', ctaSub: `Bugün online randevu almaya başla. Erken erişimde ücretsiz, kart gerekmez.`,
+    ctaStart: 'Ücretsiz başla', ctaContact: 'Bize yaz',
   },
   nl: {
     back: 'Home', eyebrow: 'OVER SNIPPR',
@@ -80,9 +79,9 @@ const T = {
       ['Kappers eerst', 'Alles wat we bouwen, bouwen we voor kappers, niet voor onszelf.'],
       ['Samen met jou', 'We luisteren naar de kappers die Snippr gebruiken en bouwen wat zij echt vragen.'],
     ],
-    stats: [[`${TRIAL_DAYS} dagen`, 'gratis proberen'], ['24/7', 'online boeken'], ['0%', 'commissie op afspraken'], ['2 min', 'om in te stellen']],
-    ctaTitle: 'Doe mee met Snippr', ctaSub: `Begin vandaag met online afspraken. ${TRIAL_DAYS} dagen gratis, geen creditcard nodig.`,
-    ctaStart: `${TRIAL_DAYS} dagen gratis proberen`, ctaContact: 'Neem contact op',
+    stats: [['€0', 'tijdens vroege toegang'], ['24/7', 'online boeken'], ['0%', 'commissie op afspraken'], ['2 min', 'om in te stellen']],
+    ctaTitle: 'Doe mee met Snippr', ctaSub: `Begin vandaag met online afspraken. Gratis tijdens vroege toegang, geen kaart nodig.`,
+    ctaStart: 'Gratis beginnen', ctaContact: 'Neem contact op',
   },
   de: {
     back: 'Startseite', eyebrow: 'ÜBER SNIPPR',
@@ -104,9 +103,9 @@ const T = {
       ['Barbiere zuerst', 'Alles, was wir bauen, bauen wir für Barbiere, nicht für uns.'],
       ['Gemeinsam mit dir', 'Wir hören den Barbieren zu, die Snippr nutzen, und bauen, was sie wirklich brauchen.'],
     ],
-    stats: [[`${TRIAL_DAYS} Tage`, 'kostenlos testen'], ['24/7', 'Online-Buchung'], ['0 %', 'Provision auf Buchungen'], ['2 Min.', 'zum Einrichten']],
-    ctaTitle: 'Mach mit bei Snippr', ctaSub: `Nimm noch heute Online-Buchungen an. ${TRIAL_DAYS} Tage kostenlos, keine Kreditkarte nötig.`,
-    ctaStart: `${TRIAL_DAYS} Tage kostenlos testen`, ctaContact: 'Schreib uns',
+    stats: [['0 €', 'im frühen Zugang'], ['24/7', 'Online-Buchung'], ['0 %', 'Provision auf Buchungen'], ['2 Min.', 'zum Einrichten']],
+    ctaTitle: 'Mach mit bei Snippr', ctaSub: `Nimm noch heute Online-Buchungen an. Kostenlos im frühen Zugang, keine Karte nötig.`,
+    ctaStart: 'Kostenlos starten', ctaContact: 'Schreib uns',
   },
   ar: {
     back: 'الرئيسية', eyebrow: 'عن SNIPPR',
@@ -128,9 +127,9 @@ const T = {
       ['الحلاق أولًا', 'كل ما نبنيه نبنيه للحلاقين، لا لأنفسنا.'],
       ['نبنيه معك', 'نستمع للحلاقين الذين يستخدمون Snippr ونبني ما يطلبونه فعلًا.'],
     ],
-    stats: [[`${TRIAL_DAYS} يومًا`, 'تجربة مجانية'], ['24/7', 'حجز عبر الإنترنت'], ['0%', 'عمولة على الحجوزات'], ['دقيقتان', 'للإعداد']],
-    ctaTitle: 'انضم إلى Snippr', ctaSub: `ابدأ باستقبال الحجوزات عبر الإنترنت اليوم. ${TRIAL_DAYS} يومًا مجانًا بدون بطاقة ائتمان.`,
-    ctaStart: `جرّب ${TRIAL_DAYS} يومًا مجانًا`, ctaContact: 'تواصل معنا',
+    stats: [['€0', 'خلال الوصول المبكر'], ['24/7', 'حجز عبر الإنترنت'], ['0%', 'عمولة على الحجوزات'], ['دقيقتان', 'للإعداد']],
+    ctaTitle: 'انضم إلى Snippr', ctaSub: `ابدأ باستقبال الحجوزات عبر الإنترنت اليوم. مجانًا خلال الوصول المبكر، بدون بطاقة.`,
+    ctaStart: 'ابدأ مجانًا', ctaContact: 'تواصل معنا',
   },
 }
 

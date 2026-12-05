@@ -22,7 +22,6 @@ import { markOnboarded } from '@/lib/onboarding'
 import { isPlan } from '@/lib/plan'
 import { useSiteLng } from '@/lib/use-site-lng'
 import type { SiteLng } from '@/lib/site-lang'
-import { TRIAL_DAYS } from '@/lib/legal'
 
 type Lng = SiteLng
 type Kind = 'barber' | 'salon' | 'solo'
@@ -46,7 +45,7 @@ const T = {
     hours: { q: 'When are you open?', sub: 'Clients can only book inside these hours. Fine-tune each day later.', days: 'Open days', from: 'From', to: 'To', short: { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' } },
     services: { q: 'What do you offer?', sub: 'Pick your services and set a price. Clients choose from these when they book.', min: 'min', add: 'Add your own', custom: 'Service name', have: (n: number) => `You already have ${n} service${n === 1 ? '' : 's'}. Anything you pick here is added to them.` },
     photo: { q: 'Add a photo', sub: 'Your logo or a photo of you. Pages with a photo get more bookings.', pick: 'Choose photo', change: 'Change photo' },
-    done: { title: 'Your shop is ready!', sub: `Your ${TRIAL_DAYS}-day free trial has started. Share your link and get your first booking.`, copy: 'Copy', copied: 'Copied', whatsapp: 'Share on WhatsApp', view: 'View my page', go: 'Go to dashboard', msg: 'Book your appointment with me here:' },
+    done: { title: 'Your shop is ready!', sub: 'Snippr is free for you during early access. Share your link and get your first booking.', copy: 'Copy', copied: 'Copied', whatsapp: 'Share on WhatsApp', view: 'View my page', go: 'Go to dashboard', msg: 'Book your appointment with me here:' },
     errName: 'Please enter a name.', errDays: 'Pick at least one day.', errSave: 'Could not save. Please try again.',
   },
   tr: {
@@ -60,7 +59,7 @@ const T = {
     hours: { q: 'Hangi gün ve saatlerde açıksın?', sub: 'Müşteriler sadece bu saatlerde randevu alabilir. Her günü sonra ayrı ayarlayabilirsin.', days: 'Açık günler', from: 'Açılış', to: 'Kapanış', short: { mon: 'Pzt', tue: 'Sal', wed: 'Çar', thu: 'Per', fri: 'Cum', sat: 'Cmt', sun: 'Paz' } },
     services: { q: 'Hangi hizmetleri veriyorsun?', sub: 'Hizmetlerini seç ve fiyat yaz. Müşteriler randevu alırken bunlardan seçecek.', min: 'dk', add: 'Kendi hizmetini ekle', custom: 'Hizmet adı', have: (n: number) => `Zaten ${n} hizmetin var. Burada seçtiklerin onlara eklenir.` },
     photo: { q: 'Bir fotoğraf ekle', sub: 'Logon ya da kendi fotoğrafın. Fotoğraflı sayfalar daha çok randevu alır.', pick: 'Fotoğraf seç', change: 'Fotoğrafı değiştir' },
-    done: { title: 'İşletmen hazır!', sub: `${TRIAL_DAYS} günlük ücretsiz denemen başladı. Linkini paylaş, ilk randevunu al.`, copy: 'Kopyala', copied: 'Kopyalandı', whatsapp: 'WhatsApp’ta paylaş', view: 'Sayfamı gör', go: 'Panele git', msg: 'Randevunu buradan alabilirsin:' },
+    done: { title: 'İşletmen hazır!', sub: 'Erken erişimde Snippr senin için ücretsiz. Linkini paylaş, ilk randevunu al.', copy: 'Kopyala', copied: 'Kopyalandı', whatsapp: 'WhatsApp’ta paylaş', view: 'Sayfamı gör', go: 'Panele git', msg: 'Randevunu buradan alabilirsin:' },
     errName: 'Lütfen bir ad yaz.', errDays: 'En az bir gün seç.', errSave: 'Kaydedilemedi. Lütfen tekrar dene.',
   },
   nl: {
@@ -74,7 +73,7 @@ const T = {
     hours: { q: 'Wanneer ben je open?', sub: 'Klanten kunnen alleen binnen deze tijden boeken. Per dag fijnstellen kan later.', days: 'Open dagen', from: 'Van', to: 'Tot', short: { mon: 'ma', tue: 'di', wed: 'wo', thu: 'do', fri: 'vr', sat: 'za', sun: 'zo' } },
     services: { q: 'Wat bied je aan?', sub: 'Kies je behandelingen en vul een prijs in. Klanten kiezen hieruit als ze boeken.', min: 'min', add: 'Eigen behandeling toevoegen', custom: 'Naam behandeling', have: (n: number) => `Je hebt al ${n} behandeling${n === 1 ? '' : 'en'}. Wat je hier kiest, komt erbij.` },
     photo: { q: 'Voeg een foto toe', sub: 'Je logo of een foto van jezelf. Pagina’s met een foto krijgen meer afspraken.', pick: 'Foto kiezen', change: 'Foto wijzigen' },
-    done: { title: 'Je zaak staat klaar!', sub: `Je proefperiode van ${TRIAL_DAYS} dagen is begonnen. Deel je link en krijg je eerste afspraak.`, copy: 'Kopiëren', copied: 'Gekopieerd', whatsapp: 'Delen via WhatsApp', view: 'Mijn pagina bekijken', go: 'Naar dashboard', msg: 'Boek hier je afspraak bij mij:' },
+    done: { title: 'Je zaak staat klaar!', sub: 'Tijdens de vroege toegang is Snippr gratis voor je. Deel je link en krijg je eerste afspraak.', copy: 'Kopiëren', copied: 'Gekopieerd', whatsapp: 'Delen via WhatsApp', view: 'Mijn pagina bekijken', go: 'Naar dashboard', msg: 'Boek hier je afspraak bij mij:' },
     errName: 'Vul een naam in.', errDays: 'Kies minstens één dag.', errSave: 'Opslaan is niet gelukt. Probeer het opnieuw.',
   },
   de: {
@@ -88,7 +87,7 @@ const T = {
     hours: { q: 'Wann hast du geöffnet?', sub: 'Kunden können nur in diesen Zeiten buchen. Jeden Tag kannst du später genauer einstellen.', days: 'Geöffnete Tage', from: 'Von', to: 'Bis', short: { mon: 'Mo', tue: 'Di', wed: 'Mi', thu: 'Do', fri: 'Fr', sat: 'Sa', sun: 'So' } },
     services: { q: 'Was bietest du an?', sub: 'Wähle deine Leistungen und trag einen Preis ein. Kunden wählen beim Buchen daraus.', min: 'Min.', add: 'Eigene Leistung hinzufügen', custom: 'Name der Leistung', have: (n: number) => `Du hast schon ${n} Leistung${n === 1 ? '' : 'en'}. Was du hier wählst, kommt dazu.` },
     photo: { q: 'Füge ein Foto hinzu', sub: 'Dein Logo oder ein Foto von dir. Seiten mit Foto bekommen mehr Buchungen.', pick: 'Foto wählen', change: 'Foto ändern' },
-    done: { title: 'Dein Laden ist bereit!', sub: `Deine ${TRIAL_DAYS}-tägige Testphase hat begonnen. Teile deinen Link und hol dir deine erste Buchung.`, copy: 'Kopieren', copied: 'Kopiert', whatsapp: 'Über WhatsApp teilen', view: 'Meine Seite ansehen', go: 'Zum Dashboard', msg: 'Buch deinen Termin bei mir hier:' },
+    done: { title: 'Dein Laden ist bereit!', sub: 'Im frühen Zugang ist Snippr für dich kostenlos. Teile deinen Link und hol dir deine erste Buchung.', copy: 'Kopieren', copied: 'Kopiert', whatsapp: 'Über WhatsApp teilen', view: 'Meine Seite ansehen', go: 'Zum Dashboard', msg: 'Buch deinen Termin bei mir hier:' },
     errName: 'Bitte gib einen Namen ein.', errDays: 'Wähle mindestens einen Tag.', errSave: 'Speichern fehlgeschlagen. Bitte versuch es noch einmal.',
   },
   ar: {
@@ -102,7 +101,7 @@ const T = {
     hours: { q: 'متى تكون مفتوحًا؟', sub: 'لا يمكن للعملاء الحجز إلا ضمن هذه الساعات. يمكنك ضبط كل يوم لاحقًا.', days: 'أيام العمل', from: 'من', to: 'إلى', short: { mon: 'إث', tue: 'ثل', wed: 'أر', thu: 'خم', fri: 'جم', sat: 'سب', sun: 'أح' } },
     services: { q: 'ماذا تقدم؟', sub: 'اختر خدماتك وحدد سعرًا. يختار العملاء منها عند الحجز.', min: 'د', add: 'أضف خدمتك الخاصة', custom: 'اسم الخدمة', have: (n: number) => `لديك ${n} خدمة بالفعل. ما تختاره هنا يُضاف إليها.` },
     photo: { q: 'أضف صورة', sub: 'شعارك أو صورتك. الصفحات التي فيها صورة تحصل على حجوزات أكثر.', pick: 'اختر صورة', change: 'غيّر الصورة' },
-    done: { title: 'محلك جاهز!', sub: `بدأت تجربتك المجانية لمدة ${TRIAL_DAYS} يومًا. شارك رابطك واحصل على أول حجز.`, copy: 'نسخ', copied: 'تم النسخ', whatsapp: 'شارك عبر واتساب', view: 'اعرض صفحتي', go: 'إلى اللوحة', msg: 'احجز موعدك معي من هنا:' },
+    done: { title: 'محلك جاهز!', sub: 'Snippr مجاني لك خلال الوصول المبكر. شارك رابطك واحصل على أول حجز.', copy: 'نسخ', copied: 'تم النسخ', whatsapp: 'شارك عبر واتساب', view: 'اعرض صفحتي', go: 'إلى اللوحة', msg: 'احجز موعدك معي من هنا:' },
     errName: 'يرجى إدخال اسم.', errDays: 'اختر يومًا واحدًا على الأقل.', errSave: 'تعذر الحفظ. يرجى المحاولة مرة أخرى.',
   },
 }

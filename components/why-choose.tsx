@@ -5,7 +5,6 @@
 // headline, rows separated by thin lines, the panel warming toward the bottom.
 
 import { oswald } from '@/lib/fonts'
-import { TRIAL_DAYS } from '@/lib/legal'
 import type { SiteLng } from '@/lib/site-lang'
 
 type Copy = { title: string; ours: string; theirs: string; rows: [string, string][] }
@@ -20,7 +19,7 @@ const COPY: Record<SiteLng, Copy> = {
       ['Clients book in seconds, no app needed', 'Clients asked to download an app or sign up'],
       ['Booking page in Turkish and Arabic too', 'Rarely available in Turkish or Arabic'],
       ['Ready in a few minutes, on your phone', 'Long setup with endless settings'],
-      [`Every plan free for ${TRIAL_DAYS} days, no card`, 'Card details up front or a sales call first'],
+      ['Completely free during early access, no card', 'Card details up front or a sales call first'],
       ['Clients cancel and rebook themselves', 'You chase cancellations by phone'],
     ],
   },
@@ -33,7 +32,7 @@ const COPY: Record<SiteLng, Copy> = {
       ['Klanten boeken in seconden, zonder app', 'Klanten moeten een app downloaden of zich aanmelden'],
       ['Boekingspagina ook in het Turks en Arabisch', 'Zelden in het Turks of Arabisch'],
       ['Binnen een paar minuten klaar, op je telefoon', 'Lange installatie met eindeloze instellingen'],
-      [`Elk abonnement ${TRIAL_DAYS} dagen gratis, zonder kaart`, 'Eerst je kaartgegevens of een verkoopgesprek'],
+      ['Helemaal gratis tijdens vroege toegang, zonder kaart', 'Eerst je kaartgegevens of een verkoopgesprek'],
       ['Klanten annuleren en boeken zelf opnieuw', 'Jij belt achter annuleringen aan'],
     ],
   },
@@ -46,7 +45,7 @@ const COPY: Record<SiteLng, Copy> = {
       ['Kunden buchen in Sekunden, ohne App', 'Kunden müssen eine App laden oder sich anmelden'],
       ['Buchungsseite auch auf Türkisch und Arabisch', 'Selten auf Türkisch oder Arabisch'],
       ['In wenigen Minuten fertig, am Handy', 'Lange Einrichtung mit endlosen Einstellungen'],
-      [`Jeder Tarif ${TRIAL_DAYS} Tage kostenlos, ohne Karte`, 'Erst Kartendaten oder ein Verkaufsgespräch'],
+      ['Komplett kostenlos im frühen Zugang, ohne Karte', 'Erst Kartendaten oder ein Verkaufsgespräch'],
       ['Kunden sagen selbst ab und buchen neu', 'Du rennst Absagen am Telefon hinterher'],
     ],
   },
@@ -59,7 +58,7 @@ const COPY: Record<SiteLng, Copy> = {
       ['Müşteri saniyeler içinde randevu alır, uygulama yok', 'Müşteriden uygulama indirmesi ya da üye olması istenir'],
       ['Randevu sayfası Türkçe ve Arapça da', 'Türkçe ya da Arapça nadiren var'],
       ['Telefonundan birkaç dakikada hazır', 'Bitmeyen ayarlarla uzun kurulum'],
-      [`Bütün planlar ${TRIAL_DAYS} gün ücretsiz, kart yok`, 'Önce kart bilgisi ya da satış görüşmesi'],
+      ['Erken erişimde tamamen ücretsiz, kart yok', 'Önce kart bilgisi ya da satış görüşmesi'],
       ['Müşteri kendisi iptal eder, yeniden alır', 'İptallerin peşinde telefonla koşarsın'],
     ],
   },
@@ -72,7 +71,7 @@ const COPY: Record<SiteLng, Copy> = {
       ['يحجز العميل في ثوانٍ بدون تطبيق', 'يُطلب من العميل تنزيل تطبيق أو التسجيل'],
       ['صفحة الحجز بالتركية والعربية أيضًا', 'نادرًا ما تتوفر بالتركية أو العربية'],
       ['جاهز خلال دقائق من هاتفك', 'إعداد طويل بإعدادات لا تنتهي'],
-      [`كل الخطط مجانية لمدة ${TRIAL_DAYS} يومًا بدون بطاقة`, 'بيانات البطاقة أولًا أو مكالمة مبيعات'],
+      ['مجاني بالكامل خلال الوصول المبكر، بدون بطاقة', 'بيانات البطاقة أولًا أو مكالمة مبيعات'],
       ['العميل يلغي ويعيد الحجز بنفسه', 'تلاحق الإلغاءات عبر الهاتف'],
     ],
   },

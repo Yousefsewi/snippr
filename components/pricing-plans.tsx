@@ -14,7 +14,7 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Clock, Minus, MessageSquareText, Mail, Sparkles } from 'lucide-react'
 import SubscriptionTerms from '@/components/subscription-terms'
-import { PLAN_PRICES_EUR, FOUNDER_SOLO_PRICE, FOUNDER_SPOTS, TRIAL_DAYS, SMS_PACK, SHOW_UNRELEASED, VISIBLE_PLANS } from '@/lib/legal'
+import { PLAN_PRICES_EUR, FOUNDER_SOLO_PRICE, FOUNDER_SPOTS, SMS_PACK, SHOW_UNRELEASED, VISIBLE_PLANS } from '@/lib/legal'
 
 export type Lng = SiteLng
 type PlanId = 'solo' | 'salon' | 'pro'
@@ -30,11 +30,11 @@ const T = {
     soonTag: 'soon', popular: 'Most chosen', everythingSolo: 'Everything in Solo',
     founderTitle: `Founder offer: Solo for ${eur(FOUNDER_SOLO_PRICE)} a month, for life`,
     founderBody: `For the first ${FOUNDER_SPOTS} shops that join. Solo for ${eur(FOUNDER_SOLO_PRICE)}/mo, for as long as you stay.`,
-    early: `Launch: every plan is free for ${TRIAL_DAYS} days. No card needed, and nothing is charged when the trial ends.`, yourPlan: 'Your plan',
+    early: 'Early access: Snippr is completely free for now. No card needed. Payments are not open yet: before they open we email you first, and then you decide.', yourPlan: 'Your plan',
     plans: {
-      solo: { name: 'Solo', who: 'For one barber or stylist', cta: `Try ${TRIAL_DAYS} days free`, ctaDash: 'Switch to this plan' },
-      salon: { name: 'Salon', who: 'For a shop with 2–5 people', cta: `Try ${TRIAL_DAYS} days free`, ctaDash: 'Switch to this plan' },
-      pro: { name: 'Pro', who: 'For bigger shops and chains', cta: `Try ${TRIAL_DAYS} days free`, ctaDash: 'Switch to this plan' },
+      solo: { name: 'Solo', who: 'For one barber or stylist', cta: 'Start free', ctaDash: 'Switch to this plan' },
+      salon: { name: 'Salon', who: 'For a shop with 2–5 people', cta: 'Start free', ctaDash: 'Switch to this plan' },
+      pro: { name: 'Pro', who: 'For bigger shops and chains', cta: 'Start free', ctaDash: 'Switch to this plan' },
     } as Record<PlanId, { name: string; who: string; cta: string; ctaDash: string }>,
     lists: {
       solo: [['Your own booking page, link and QR code'], ['Live calendar: day, week, month, drag to move'], ['Unlimited appointments and clients'], ['Email confirmations and reminders'], ['Waitlist'], ['Sales and tips reports, PDF/Excel export'], ['Booking page in 4 languages'], ['No commission on bookings']],
@@ -72,11 +72,11 @@ const T = {
     soonTag: 'yakında', popular: 'En çok seçilen', everythingSolo: 'Solo’daki her şey',
     founderTitle: `Kurucu teklifi: Solo ömür boyu aylık ${eur(FOUNDER_SOLO_PRICE)}`,
     founderBody: `Katılan ilk ${FOUNDER_SPOTS} işletmeye. Solo aylık ${eur(FOUNDER_SOLO_PRICE)}, Snippr’da kaldığın sürece.`,
-    early: `Lansman: Bütün planlar ${TRIAL_DAYS} gün ücretsiz. Kart gerekmez, deneme bitince otomatik ücret alınmaz.`, yourPlan: 'Senin planın',
+    early: 'Erken erişim: Snippr şimdilik tamamen ücretsiz. Kart gerekmez. Ödemeler henüz açık değil: açılmadan önce sana e-postayla haber veririz, o zaman sen karar verirsin.', yourPlan: 'Senin planın',
     plans: {
-      solo: { name: 'Solo', who: 'Tek berber ya da kuaför için', cta: `${TRIAL_DAYS} gün ücretsiz dene`, ctaDash: 'Bu plana geç' },
-      salon: { name: 'Salon', who: '2–5 kişilik dükkân için', cta: `${TRIAL_DAYS} gün ücretsiz dene`, ctaDash: 'Bu plana geç' },
-      pro: { name: 'Pro', who: 'Büyük dükkânlar ve zincirler için', cta: `${TRIAL_DAYS} gün ücretsiz dene`, ctaDash: 'Bu plana geç' },
+      solo: { name: 'Solo', who: 'Tek berber ya da kuaför için', cta: 'Ücretsiz başla', ctaDash: 'Bu plana geç' },
+      salon: { name: 'Salon', who: '2–5 kişilik dükkân için', cta: 'Ücretsiz başla', ctaDash: 'Bu plana geç' },
+      pro: { name: 'Pro', who: 'Büyük dükkânlar ve zincirler için', cta: 'Ücretsiz başla', ctaDash: 'Bu plana geç' },
     } as Record<PlanId, { name: string; who: string; cta: string; ctaDash: string }>,
     lists: {
       solo: [['Kendi randevu sayfan, linkin ve QR kodun'], ['Canlı takvim: gün, hafta, ay, sürükleyerek taşı'], ['Sınırsız randevu ve müşteri'], ['E-posta onay ve hatırlatmaları'], ['Bekleme listesi'], ['Satış ve bahşiş raporları, PDF/Excel'], ['4 dilde randevu sayfası'], ['Randevulardan komisyon yok']],
@@ -114,11 +114,11 @@ const T = {
     soonTag: 'binnenkort', popular: 'Meest gekozen', everythingSolo: 'Alles uit Solo',
     founderTitle: `Oprichtersaanbod: Solo levenslang ${eur(FOUNDER_SOLO_PRICE)} per maand`,
     founderBody: `Voor de eerste ${FOUNDER_SPOTS} zaken die meedoen. Solo voor ${eur(FOUNDER_SOLO_PRICE)}/mnd, zolang je blijft.`,
-    early: `Lancering: elk abonnement is ${TRIAL_DAYS} dagen gratis. Geen kaart nodig, en er wordt niets afgeschreven als de proef afloopt.`, yourPlan: 'Jouw abonnement',
+    early: 'Vroege toegang: Snippr is voorlopig helemaal gratis. Geen kaart nodig. Betalingen zijn nog niet open: voordat ze starten mailen we je eerst, en dan beslis jij.', yourPlan: 'Jouw abonnement',
     plans: {
-      solo: { name: 'Solo', who: 'Voor één kapper of stylist', cta: `${TRIAL_DAYS} dagen gratis proberen`, ctaDash: 'Overstappen naar dit abonnement' },
-      salon: { name: 'Salon', who: 'Voor een zaak met 2–5 mensen', cta: `${TRIAL_DAYS} dagen gratis proberen`, ctaDash: 'Overstappen naar dit abonnement' },
-      pro: { name: 'Pro', who: 'Voor grotere zaken en ketens', cta: `${TRIAL_DAYS} dagen gratis proberen`, ctaDash: 'Overstappen naar dit abonnement' },
+      solo: { name: 'Solo', who: 'Voor één kapper of stylist', cta: 'Gratis beginnen', ctaDash: 'Overstappen naar dit abonnement' },
+      salon: { name: 'Salon', who: 'Voor een zaak met 2–5 mensen', cta: 'Gratis beginnen', ctaDash: 'Overstappen naar dit abonnement' },
+      pro: { name: 'Pro', who: 'Voor grotere zaken en ketens', cta: 'Gratis beginnen', ctaDash: 'Overstappen naar dit abonnement' },
     } as Record<PlanId, { name: string; who: string; cta: string; ctaDash: string }>,
     lists: {
       solo: [['Je eigen boekingspagina, link en QR-code'], ['Live agenda: dag, week, maand, slepen om te verplaatsen'], ['Onbeperkt afspraken en klanten'], ['Bevestigingen en herinneringen per e-mail'], ['Wachtlijst'], ['Omzet- en fooienoverzicht, PDF/Excel-export'], ['Boekingspagina in 4 talen'], ['Geen commissie op afspraken']],
@@ -156,11 +156,11 @@ const T = {
     soonTag: 'bald', popular: 'Am häufigsten gewählt', everythingSolo: 'Alles aus Solo',
     founderTitle: `Gründerangebot: Solo für ${eur(FOUNDER_SOLO_PRICE)} im Monat, auf Lebenszeit`,
     founderBody: `Für die ersten ${FOUNDER_SPOTS} Läden, die mitmachen. Solo für ${eur(FOUNDER_SOLO_PRICE)}/Monat, solange du dabei bleibst.`,
-    early: `Start: Jeder Tarif ist ${TRIAL_DAYS} Tage kostenlos. Keine Karte nötig, und nach dem Test wird nichts abgebucht.`, yourPlan: 'Dein Tarif',
+    early: 'Früher Zugang: Snippr ist vorerst komplett kostenlos. Keine Karte nötig. Zahlungen sind noch nicht geöffnet: Bevor sie starten, schreiben wir dir zuerst, und dann entscheidest du.', yourPlan: 'Dein Tarif',
     plans: {
-      solo: { name: 'Solo', who: 'Für einen Barbier oder Stylisten', cta: `${TRIAL_DAYS} Tage kostenlos testen`, ctaDash: 'Zu diesem Tarif wechseln' },
-      salon: { name: 'Salon', who: 'Für einen Laden mit 2–5 Personen', cta: `${TRIAL_DAYS} Tage kostenlos testen`, ctaDash: 'Zu diesem Tarif wechseln' },
-      pro: { name: 'Pro', who: 'Für größere Läden und Ketten', cta: `${TRIAL_DAYS} Tage kostenlos testen`, ctaDash: 'Zu diesem Tarif wechseln' },
+      solo: { name: 'Solo', who: 'Für einen Barbier oder Stylisten', cta: 'Kostenlos starten', ctaDash: 'Zu diesem Tarif wechseln' },
+      salon: { name: 'Salon', who: 'Für einen Laden mit 2–5 Personen', cta: 'Kostenlos starten', ctaDash: 'Zu diesem Tarif wechseln' },
+      pro: { name: 'Pro', who: 'Für größere Läden und Ketten', cta: 'Kostenlos starten', ctaDash: 'Zu diesem Tarif wechseln' },
     } as Record<PlanId, { name: string; who: string; cta: string; ctaDash: string }>,
     lists: {
       solo: [['Deine eigene Buchungsseite, Link und QR-Code'], ['Live-Kalender: Tag, Woche, Monat, per Ziehen verschieben'], ['Unbegrenzt Termine und Kunden'], ['Bestätigungen und Erinnerungen per E-Mail'], ['Warteliste'], ['Umsatz- und Trinkgeldberichte, PDF/Excel-Export'], ['Buchungsseite in 4 Sprachen'], ['Keine Provision auf Buchungen']],
@@ -198,11 +198,11 @@ const T = {
     soonTag: 'قريبًا', popular: 'الأكثر اختيارًا', everythingSolo: 'كل ما في Solo',
     founderTitle: `عرض المؤسسين: Solo مقابل ${eur(FOUNDER_SOLO_PRICE)} شهريًا مدى الحياة`,
     founderBody: `لأول ${FOUNDER_SPOTS} محلًا تنضم. Solo مقابل ${eur(FOUNDER_SOLO_PRICE)} شهريًا طالما بقيت معنا.`,
-    early: `إطلاق: كل الخطط مجانية لمدة ${TRIAL_DAYS} يومًا. لا حاجة لبطاقة، ولا يُخصم شيء عند انتهاء التجربة.`, yourPlan: 'خطتك',
+    early: 'وصول مبكر: Snippr مجاني بالكامل حاليًا. لا حاجة لبطاقة. الدفع غير متاح بعد: قبل فتحه نراسلك أولًا، ثم تقرر أنت.', yourPlan: 'خطتك',
     plans: {
-      solo: { name: 'Solo', who: 'لحلاق أو مصفف واحد', cta: `جرّب ${TRIAL_DAYS} يومًا مجانًا`, ctaDash: 'انتقل إلى هذه الخطة' },
-      salon: { name: 'Salon', who: 'لمحل فيه 2–5 أشخاص', cta: `جرّب ${TRIAL_DAYS} يومًا مجانًا`, ctaDash: 'انتقل إلى هذه الخطة' },
-      pro: { name: 'Pro', who: 'للمحلات الكبيرة والسلاسل', cta: `جرّب ${TRIAL_DAYS} يومًا مجانًا`, ctaDash: 'انتقل إلى هذه الخطة' },
+      solo: { name: 'Solo', who: 'لحلاق أو مصفف واحد', cta: 'ابدأ مجانًا', ctaDash: 'انتقل إلى هذه الخطة' },
+      salon: { name: 'Salon', who: 'لمحل فيه 2–5 أشخاص', cta: 'ابدأ مجانًا', ctaDash: 'انتقل إلى هذه الخطة' },
+      pro: { name: 'Pro', who: 'للمحلات الكبيرة والسلاسل', cta: 'ابدأ مجانًا', ctaDash: 'انتقل إلى هذه الخطة' },
     } as Record<PlanId, { name: string; who: string; cta: string; ctaDash: string }>,
     lists: {
       solo: [['صفحة حجز خاصة بك مع رابط ورمز QR'], ['تقويم مباشر: يوم، أسبوع، شهر، اسحب لنقل المواعيد'], ['مواعيد وعملاء بلا حدود'], ['تأكيدات وتذكيرات بالبريد الإلكتروني'], ['قائمة انتظار'], ['تقارير المبيعات والإكراميات، تصدير PDF/Excel'], ['صفحة حجز بـ 4 لغات'], ['بدون عمولة على الحجوزات']],

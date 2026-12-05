@@ -1,6 +1,6 @@
 'use client'
 
-// First step after signing up: pick a plan and start the free trial. Payments aren't live,
+// First step after signing up: pick a plan (free during early access). Payments aren't live,
 // so no card is asked and nothing is charged; the choice is saved on the account
 // (lib/plan.ts) and can be changed later under Dashboard → Plans.
 
@@ -9,46 +9,46 @@ import { useRouter } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { useAuthLng } from '@/lib/auth-copy'
-import { PLAN_PRICES_EUR, TRIAL_DAYS, VISIBLE_PLANS } from '@/lib/legal'
+import { PLAN_PRICES_EUR, VISIBLE_PLANS } from '@/lib/legal'
 import { PLAN_NAMES, PLAN_PREF_KEY, isPlan, type PlanId } from '@/lib/plan'
 
 const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
 
 const COPY = {
   en: {
-    badge: 'Launch', title: 'Choose your plan', sub: `Every plan is free for ${TRIAL_DAYS} days. No card needed, and nothing is charged when the trial ends.`,
+    badge: 'Early access', title: 'Choose your plan', sub: 'Snippr is completely free for now. No card needed. Payments are not open yet: before they open we email you first, and then you decide.',
     perMonth: '/mo', exVat: 'excl. VAT, after the trial', from: 'from ',
     who: { solo: 'For one barber or stylist', salon: 'For a shop with 2–5 people', pro: 'For bigger shops and chains' } as Record<PlanId, string>,
     points: ['Booking page, link and QR code', 'Live calendar and email reminders', 'Clients can cancel themselves'],
-    start: (p: string) => `Start your ${TRIAL_DAYS}-day free trial with ${p}`, busy: 'One moment…', change: 'You can change your plan any time.', err: 'Something went wrong. Please try again.',
+    start: (p: string) => `Start free with ${p}`, busy: 'One moment…', change: 'You can change your plan any time.', err: 'Something went wrong. Please try again.',
   },
   tr: {
-    badge: 'Lansman', title: 'Planını seç', sub: `Bütün planlar ${TRIAL_DAYS} gün ücretsiz. Kart gerekmez, deneme bitince otomatik ücret alınmaz.`,
+    badge: 'Erken erişim', title: 'Planını seç', sub: 'Snippr şimdilik tamamen ücretsiz. Kart gerekmez. Ödemeler henüz açık değil: açılmadan önce sana e-postayla haber veririz, o zaman sen karar verirsin.',
     perMonth: '/ay', exVat: 'KDV hariç, denemeden sonra', from: '',
     who: { solo: 'Tek berber ya da kuaför için', salon: '2–5 kişilik dükkân için', pro: 'Büyük dükkânlar ve zincirler için' } as Record<PlanId, string>,
     points: ['Randevu sayfası, link ve QR kod', 'Canlı takvim ve e-posta hatırlatmaları', 'Müşteri randevusunu kendisi iptal edebilir'],
-    start: (p: string) => `${p} ile ${TRIAL_DAYS} günlük ücretsiz denemeyi başlat`, busy: 'Bir saniye…', change: 'Planını istediğin zaman değiştirebilirsin.', err: 'Bir sorun oldu. Lütfen tekrar dene.',
+    start: (p: string) => `${p} ile ücretsiz başla`, busy: 'Bir saniye…', change: 'Planını istediğin zaman değiştirebilirsin.', err: 'Bir sorun oldu. Lütfen tekrar dene.',
   },
   nl: {
-    badge: 'Lancering', title: 'Kies je abonnement', sub: `Elk abonnement is ${TRIAL_DAYS} dagen gratis. Geen kaart nodig, en er wordt niets afgeschreven als de proef afloopt.`,
+    badge: 'Vroege toegang', title: 'Kies je abonnement', sub: 'Snippr is voorlopig helemaal gratis. Geen kaart nodig. Betalingen zijn nog niet open: voordat ze starten mailen we je eerst, en dan beslis jij.',
     perMonth: '/mnd', exVat: 'excl. btw, na de proef', from: 'vanaf ',
     who: { solo: 'Voor één kapper of stylist', salon: 'Voor een zaak met 2–5 mensen', pro: 'Voor grotere zaken en ketens' } as Record<PlanId, string>,
     points: ['Boekingspagina, link en QR-code', 'Live agenda en e-mailherinneringen', 'Klanten kunnen zelf annuleren'],
-    start: (p: string) => `Start je gratis proef van ${TRIAL_DAYS} dagen met ${p}`, busy: 'Even geduld…', change: 'Je kunt je abonnement altijd wijzigen.', err: 'Er ging iets mis. Probeer het opnieuw.',
+    start: (p: string) => `Gratis beginnen met ${p}`, busy: 'Even geduld…', change: 'Je kunt je abonnement altijd wijzigen.', err: 'Er ging iets mis. Probeer het opnieuw.',
   },
   de: {
-    badge: 'Start', title: 'Wähle deinen Tarif', sub: `Jeder Tarif ist ${TRIAL_DAYS} Tage kostenlos. Keine Karte nötig, und nach dem Test wird nichts abgebucht.`,
+    badge: 'Früher Zugang', title: 'Wähle deinen Tarif', sub: 'Snippr ist vorerst komplett kostenlos. Keine Karte nötig. Zahlungen sind noch nicht geöffnet: Bevor sie starten, schreiben wir dir zuerst, und dann entscheidest du.',
     perMonth: '/Monat', exVat: 'zzgl. MwSt., nach dem Test', from: 'ab ',
     who: { solo: 'Für einen Barbier oder Stylisten', salon: 'Für einen Laden mit 2–5 Personen', pro: 'Für größere Läden und Ketten' } as Record<PlanId, string>,
     points: ['Buchungsseite, Link und QR-Code', 'Live-Kalender und E-Mail-Erinnerungen', 'Kunden können selbst absagen'],
-    start: (p: string) => `${TRIAL_DAYS}-tägigen Test mit ${p} starten`, busy: 'Einen Moment…', change: 'Du kannst deinen Tarif jederzeit ändern.', err: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.',
+    start: (p: string) => `Kostenlos starten mit ${p}`, busy: 'Einen Moment…', change: 'Du kannst deinen Tarif jederzeit ändern.', err: 'Etwas ist schiefgelaufen. Bitte versuch es noch einmal.',
   },
   ar: {
-    badge: 'إطلاق', title: 'اختر خطتك', sub: `كل الخطط مجانية لمدة ${TRIAL_DAYS} يومًا. لا حاجة لبطاقة، ولا يُخصم شيء عند انتهاء التجربة.`,
+    badge: 'وصول مبكر', title: 'اختر خطتك', sub: 'Snippr مجاني بالكامل حاليًا. لا حاجة لبطاقة. الدفع غير متاح بعد: قبل فتحه نراسلك أولًا، ثم تقرر أنت.',
     perMonth: '/شهر', exVat: 'بدون ضريبة، بعد التجربة', from: 'من ',
     who: { solo: 'لحلاق أو مصفف واحد', salon: 'لمحل فيه 2–5 أشخاص', pro: 'للمحلات الكبيرة والسلاسل' } as Record<PlanId, string>,
     points: ['صفحة حجز ورابط ورمز QR', 'تقويم مباشر وتذكيرات بالبريد', 'يمكن للعملاء الإلغاء بأنفسهم'],
-    start: (p: string) => `ابدأ تجربتك المجانية لمدة ${TRIAL_DAYS} يومًا مع ${p}`, busy: 'لحظة…', change: 'يمكنك تغيير خطتك في أي وقت.', err: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
+    start: (p: string) => `ابدأ مجانًا مع ${p}`, busy: 'لحظة…', change: 'يمكنك تغيير خطتك في أي وقت.', err: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
   },
 }
 
@@ -111,7 +111,7 @@ export default function ChoosePlan() {
                   </span>
                 </div>
                 <span className="mt-1 text-[14px] text-[#6e6e73]">{c.who[id]}</span>
-                <span className="mt-5 text-[13px] font-semibold text-[#248a3d]">{TRIAL_DAYS} × €0</span>
+                <span className="mt-5 text-[13px] font-semibold text-[#248a3d]">€0 · Early access</span>
                 <span className="mt-1 text-[15px]">
                   <span className="text-[#6e6e73]">{id === 'pro' ? c.from : ''}</span>
                   <b className="text-[22px] font-semibold tracking-[-0.02em]">{eur(PLAN_PRICES_EUR[id].monthly)}</b>

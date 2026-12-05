@@ -22,7 +22,6 @@ import StatsStatement from '@/components/stats-statement'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
 import LangCurrencyPicker from '@/components/lang-currency-picker'
-import { TRIAL_DAYS } from '@/lib/legal'
 import { L, browserSiteLng, isSiteLng, type SiteLng } from '@/lib/site-lang'
 import { useStored, useClientValue, writeStored } from '@/lib/use-stored'
 
@@ -351,7 +350,7 @@ const FAQ_DATA: Record<string, { q: string; a: string }[]> = {
     { q: 'Can I set my working hours and days off?', a: 'Yes — set your hours for each day of the week and switch off the days you’re closed. Those times are never offered to customers.' },
   ],
   'Pricing': [
-    { q: 'Is Snippr free?', a: `Every plan is free to try for ${TRIAL_DAYS} days, no credit card needed. Nothing is charged when the trial ends: before payments open we email you first, and you keep all your data.` },
+    { q: 'Is Snippr free?', a: 'Yes. During early access Snippr is completely free, no card needed. Payments are not open yet: before they open we email you first, then you decide, and you keep all your data.' },
     { q: 'Are there hidden costs?', a: 'No. No setup fees, no subscription today, and we never take a commission on your bookings.' },
     { q: 'Can I delete my account?', a: 'Anytime, from Settings → Delete account. Your page, services and appointments are removed for good.' },
   ],
@@ -387,7 +386,7 @@ const FAQ_DATA_TR: Record<string, { q: string; a: string }[]> = {
     { q: 'Çalışma saatlerimi ve izin günlerimi ayarlayabilir miyim?', a: 'Evet — haftanın her günü için saatlerini ayarla, kapalı olduğun günleri kapat. O saatler müşterilere hiç gösterilmez.' },
   ],
   'Fiyatlandırma': [
-    { q: 'Snippr ücretsiz mi?', a: `Bütün planları ${TRIAL_DAYS} gün ücretsiz deneyebilirsin, kredi kartı gerekmez. Deneme bitince otomatik ücret alınmaz: ödemeler açılmadan önce sana e-postayla haber veririz, tüm verilerin seninle kalır.` },
+    { q: 'Snippr ücretsiz mi?', a: 'Evet. Erken erişimde Snippr tamamen ücretsiz, kart gerekmez. Ödemeler henüz açık değil: açılmadan önce sana e-postayla haber veririz, o zaman sen karar verirsin. Tüm verilerin seninle kalır.' },
     { q: 'Gizli bir ücret var mı?', a: 'Hayır. Kurulum ücreti yok, şu an abonelik yok ve randevularından asla komisyon alınmaz.' },
     { q: 'Hesabımı silebilir miyim?', a: 'İstediğin an, Ayarlar → Hesabı sil’den. Sayfan, hizmetlerin ve randevuların kalıcı olarak silinir.' },
   ],
@@ -423,7 +422,7 @@ const FAQ_DATA_NL: Record<string, { q: string; a: string }[]> = {
     { q: 'Kan ik mijn openingstijden en vrije dagen instellen?', a: 'Ja. Stel je tijden per weekdag in en zet de dagen uit waarop je dicht bent. Die tijden worden nooit aan klanten getoond.' },
   ],
   'Prijzen': [
-    { q: 'Is Snippr gratis?', a: `Elk abonnement kun je ${TRIAL_DAYS} dagen gratis proberen, zonder creditcard. Er wordt niets afgeschreven als de proef afloopt: voordat betalingen starten mailen we je eerst, en al je gegevens blijven van jou.` },
+    { q: 'Is Snippr gratis?', a: 'Ja. Tijdens de vroege toegang is Snippr helemaal gratis, zonder kaart. Betalingen zijn nog niet open: voordat ze starten mailen we je eerst, dan beslis jij, en al je gegevens blijven van jou.' },
     { q: 'Zijn er verborgen kosten?', a: 'Nee. Geen opstartkosten, en we nemen nooit commissie op je afspraken.' },
     { q: 'Kan ik mijn account verwijderen?', a: 'Altijd, via Instellingen → Account verwijderen. Je pagina, behandelingen en afspraken worden definitief verwijderd.' },
   ],
@@ -459,7 +458,7 @@ const FAQ_DATA_DE: Record<string, { q: string; a: string }[]> = {
     { q: 'Kann ich Arbeitszeiten und freie Tage festlegen?', a: 'Ja. Leg deine Zeiten für jeden Wochentag fest und schalte die Tage ab, an denen du geschlossen hast. Diese Zeiten werden Kunden nie angeboten.' },
   ],
   'Preise': [
-    { q: 'Ist Snippr kostenlos?', a: `Jeden Tarif kannst du ${TRIAL_DAYS} Tage kostenlos testen, ohne Kreditkarte. Wenn die Testphase endet, wird nichts abgebucht: Bevor Zahlungen starten, schreiben wir dir zuerst, und alle deine Daten bleiben deine.` },
+    { q: 'Ist Snippr kostenlos?', a: 'Ja. Im frühen Zugang ist Snippr komplett kostenlos, ohne Karte. Zahlungen sind noch nicht geöffnet: Bevor sie starten, schreiben wir dir zuerst, dann entscheidest du, und alle deine Daten bleiben deine.' },
     { q: 'Gibt es versteckte Kosten?', a: 'Nein. Keine Einrichtungsgebühr, und wir nehmen nie Provision auf deine Buchungen.' },
     { q: 'Kann ich mein Konto löschen?', a: 'Jederzeit, unter Einstellungen → Konto löschen. Deine Seite, Leistungen und Termine werden endgültig entfernt.' },
   ],
@@ -495,7 +494,7 @@ const FAQ_DATA_AR: Record<string, { q: string; a: string }[]> = {
     { q: 'هل يمكنني ضبط ساعات العمل وأيام العطلة؟', a: 'نعم. اضبط ساعاتك لكل يوم من أيام الأسبوع وأغلق الأيام التي لا تعمل فيها، ولن تُعرض تلك الأوقات على العملاء.' },
   ],
   'الأسعار': [
-    { q: 'هل Snippr مجاني؟', a: `يمكنك تجربة كل الخطط مجانًا لمدة ${TRIAL_DAYS} يومًا بدون بطاقة ائتمان. لا يُخصم شيء عند انتهاء التجربة: قبل بدء الدفع نراسلك أولًا، وتبقى كل بياناتك ملكك.` },
+    { q: 'هل Snippr مجاني؟', a: 'نعم. خلال الوصول المبكر Snippr مجاني بالكامل بدون بطاقة. الدفع غير متاح بعد: قبل فتحه نراسلك أولًا، ثم تقرر أنت، وتبقى كل بياناتك ملكك.' },
     { q: 'هل توجد رسوم خفية؟', a: 'لا. لا رسوم إعداد، ولا نأخذ أي عمولة على حجوزاتك.' },
     { q: 'هل يمكنني حذف حسابي؟', a: 'في أي وقت من الإعدادات ← حذف الحساب. تُحذف صفحتك وخدماتك ومواعيدك نهائيًا.' },
   ],
@@ -568,7 +567,7 @@ const LC: Record<Lng, {
     trustTag: 'Built for the long view', trustTitle: 'Make room for the work that matters.',
     trustBody: 'Snippr keeps the details moving quietly in the background, so every appointment feels considered from first click to final look.',
     stats: [
-      { name: 'Free trial, no credit card', value: `${TRIAL_DAYS} days`, href: '/pricing' },
+      { name: 'Free during early access, no card', value: '€0', href: '/pricing' },
       { name: 'To set up your booking page', value: '2 min', href: '/register' },
       { name: 'Customers book day and night', value: '24/7', href: '#how' },
     ],
@@ -604,7 +603,7 @@ const LC: Record<Lng, {
     trustTag: 'Uzun vadeli düşünüldü', trustTitle: 'Önemli işe zaman ayır.',
     trustBody: 'Snippr detayları sessizce arka planda yürütür — her randevu ilk tıktan son ana kadar özenle planlanır.',
     stats: [
-      { name: 'Ücretsiz deneme, kredi kartı yok', value: `${TRIAL_DAYS} gün`, href: '/pricing' },
+      { name: 'Erken erişimde ücretsiz, kart yok', value: '€0', href: '/pricing' },
       { name: 'Randevu sayfan bu kadar sürede hazır', value: '2 dk', href: '/register' },
       { name: 'Müşteriler gece gündüz randevu alır', value: '7/24', href: '#how' },
     ],
@@ -640,7 +639,7 @@ const LC: Record<Lng, {
     trustTag: 'Gemaakt voor de lange termijn', trustTitle: 'Maak ruimte voor het werk dat telt.',
     trustBody: 'Snippr regelt de details stil op de achtergrond, zodat elke afspraak goed verzorgd is van de eerste klik tot de laatste look.',
     stats: [
-      { name: 'Gratis proefperiode, geen creditcard', value: `${TRIAL_DAYS} dagen`, href: '/pricing' },
+      { name: 'Gratis tijdens vroege toegang, geen kaart', value: '€0', href: '/pricing' },
       { name: 'Om je boekingspagina in te stellen', value: '2 min', href: '/register' },
       { name: 'Klanten boeken dag en nacht', value: '24/7', href: '#how' },
     ],
@@ -676,7 +675,7 @@ const LC: Record<Lng, {
     trustTag: 'Auf lange Sicht gebaut', trustTitle: 'Schaff Platz für die Arbeit, die zählt.',
     trustBody: 'Snippr hält die Details leise im Hintergrund am Laufen, damit sich jeder Termin vom ersten Klick bis zum fertigen Look durchdacht anfühlt.',
     stats: [
-      { name: 'Kostenlos testen, ohne Kreditkarte', value: `${TRIAL_DAYS} Tage`, href: '/pricing' },
+      { name: 'Kostenlos im frühen Zugang, ohne Karte', value: '0 €', href: '/pricing' },
       { name: 'Bis deine Buchungsseite steht', value: '2 Min.', href: '/register' },
       { name: 'Kunden buchen Tag und Nacht', value: '24/7', href: '#how' },
     ],
@@ -712,7 +711,7 @@ const LC: Record<Lng, {
     trustTag: 'مصمَّم للمدى الطويل', trustTitle: 'افسح المجال للعمل الذي يهم.',
     trustBody: 'يدير Snippr التفاصيل بهدوء في الخلفية، ليبدو كل موعد مدروسًا من أول نقرة حتى اللمسة الأخيرة.',
     stats: [
-      { name: 'تجربة مجانية بدون بطاقة ائتمان', value: `${TRIAL_DAYS} يومًا`, href: '/pricing' },
+      { name: 'مجاني خلال الوصول المبكر، بدون بطاقة', value: '€0', href: '/pricing' },
       { name: 'لإعداد صفحة الحجز', value: 'دقيقتان', href: '/register' },
       { name: 'العملاء يحجزون ليلًا ونهارًا', value: '24/7', href: '#how' },
     ],
@@ -1040,11 +1039,11 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
             transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-4xl mb-9"
           >
-            {/* launch label above the headline: every plan free to try (lib/legal.ts → TRIAL_DAYS) */}
+            {/* launch label above the headline: early access, free for now (no payments yet) */}
             <Link href="/pricing" className="pointer-events-auto mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition hover:opacity-80"
               style={{ background: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.85)', color: SHOW_HERO_VIDEO ? '#f4efe7' : '#3a3a3c', boxShadow: '0 4px 14px rgba(29,29,31,0.06)' }}>
               <span className="h-1.5 w-1.5 rounded-full" style={{ background: '#34c759' }} />
-              {L(lng, { en: `Launch · Every plan free for ${TRIAL_DAYS} days, no card needed`, nl: `Lancering · Elk abonnement ${TRIAL_DAYS} dagen gratis, geen kaart nodig`, de: `Start · Jeder Tarif ${TRIAL_DAYS} Tage kostenlos, keine Karte nötig`, tr: `Lansman · Bütün planlar ${TRIAL_DAYS} gün ücretsiz, kart gerekmez`, ar: `إطلاق · كل الخطط مجانية لمدة ${TRIAL_DAYS} يومًا، بدون بطاقة` })}
+              {L(lng, { en: 'Early access · Completely free for now, no card needed', nl: 'Vroege toegang · Voorlopig helemaal gratis, geen kaart nodig', de: 'Früher Zugang · Vorerst komplett kostenlos, keine Karte nötig', tr: 'Erken erişim · Şimdilik tamamen ücretsiz, kart gerekmez', ar: 'وصول مبكر · مجاني بالكامل حاليًا، بدون بطاقة' })}
               <span aria-hidden>→</span>
             </Link>
             <h1 className={`${serif.className} leading-[0.95] whitespace-pre-line`} style={{ fontSize: 'clamp(44px, 8vw, 110px)', fontWeight: 600, letterSpacing: '-0.03em', color: SHOW_HERO_VIDEO ? '#f4efe7' : '#1d1d1f', textShadow: SHOW_HERO_VIDEO ? '0 8px 40px rgba(0,0,0,0.4)' : 'none' }}>

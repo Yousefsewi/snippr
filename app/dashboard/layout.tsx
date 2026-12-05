@@ -90,7 +90,7 @@ function Chrome({ children }: { children: ReactNode }) {
       if (!user) return
       // no date of birth / Terms acceptance yet (Google sign-in, or an account from before): finish that first
       if (!user.user_metadata?.terms_accepted_at) { router.replace('/complete-signup'); return }
-      // no plan picked yet: choose one first (free trial, lib/plan.ts)
+      // no plan picked yet: choose one first (free during early access, lib/plan.ts)
       if (!isPlan(user.user_metadata?.plan)) { router.replace('/choose-plan?next=/dashboard'); return }
       if (active) setTrial({ plan: PLAN_NAMES[user.user_metadata.plan as PlanId], left: trialDaysLeft(user.user_metadata.trial_started_at, Date.now()) })
       let { data: barber } = await supabase.from('barbers').select('id, name, photo_url, working_hours').eq('user_id', user.id).single()
@@ -389,7 +389,7 @@ function Chrome({ children }: { children: ReactNode }) {
               <div style={{ marginTop: 'auto', paddingTop: 16, padding: '16px 2px 0' }}>
                 <div style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-2))', borderRadius: 20, padding: 14 }}>
                   <p style={{ fontSize: 14, fontWeight: 600, color: '#fff', margin: 0 }}>{trial ? trialCopy(lang).title(trial.plan) : t.freePlanTitle}</p>
-                  {trial && trial.left > 0 && <p style={{ fontSize: 13, fontWeight: 600, color: '#fff', margin: '4px 0 0' }}>{trialCopy(lang).left(trial.left)}</p>}
+                  {trial && <p style={{ fontSize: 13, fontWeight: 600, color: '#fff', margin: '4px 0 0' }}>{trialCopy(lang).left(trial.left)}</p>}
                   <p style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.7)', margin: '4px 0 10px', lineHeight: 1.4 }}>
                     {trial ? (trial.left > 0 ? trialCopy(lang).sub : trialCopy(lang).over) : t.freePlanSub}
                   </p>

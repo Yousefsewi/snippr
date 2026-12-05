@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { PLAN_PRICES_EUR, TRIAL_DAYS } from '@/lib/legal'
+import { PLAN_PRICES_EUR } from '@/lib/legal'
 import { SITE_URL } from '@/lib/site-url'
 
 export const metadata: Metadata = {
   title: 'Plans & pricing — Snippr',
-  description: `One fixed monthly price, no commission on bookings. Solo from €${PLAN_PRICES_EUR.solo.monthly.toFixed(2)}, every plan free for ${TRIAL_DAYS} days, no card needed.`,
+  description: `One fixed monthly price, no commission on bookings. Solo from €${PLAN_PRICES_EUR.solo.monthly.toFixed(2)}, free during early access, no card needed.`,
   other: { google: 'notranslate' },
 }
 

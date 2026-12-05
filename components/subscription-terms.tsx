@@ -9,7 +9,7 @@
 
 import Link from 'next/link'
 import type { SiteLng } from '@/lib/site-lang'
-import { PLAN_PRICES_EUR, VISIBLE_PLANS, VAT_RATE, TRIAL_DAYS, FOUNDER_SOLO_PRICE, FOUNDER_SPOTS } from '@/lib/legal'
+import { PLAN_PRICES_EUR, VISIBLE_PLANS, VAT_RATE, FOUNDER_SOLO_PRICE, FOUNDER_SPOTS } from '@/lib/legal'
 
 const eur = (n: number) => `€${n.toFixed(2).replace('.', ',')}`
 const incl = (n: number) => eur(Math.round(n * (1 + VAT_RATE) * 100) / 100)
@@ -19,14 +19,14 @@ type PlanKey = keyof typeof PLAN_PRICES_EUR
 const COPY = {
   en: {
     title: 'Before you subscribe',
-    sub: `Every plan starts with a ${TRIAL_DAYS}-day free trial. Payments are not open yet; before they start we tell you by email, and these terms apply from then on.`,
+    sub: `During early access Snippr is completely free. Payments are not open yet; before they start we tell you by email, and these terms apply from then on.`,
     names: { solo: 'Solo', salon: 'Salon', pro: 'Pro' } as Record<PlanKey, string>,
     per: (m: string, y: string, mi: string, yi: string) => `${m}/month or ${y}/year excl. ${vat}% VAT (${mi} or ${yi} incl. VAT)`,
     proNote: ' — starting price; the final price is agreed with you',
     rows: [
       ['Seller', <>Snippr, the Netherlands — company details on the <Link href="/imprint">imprint page</Link>.</>],
       ['Price', null],
-      ['Free trial', `${TRIAL_DAYS} days, no card needed. If you don’t choose a plan at the end, nothing is charged.`],
+      ['Early access', 'Free for now, no card needed. Nothing is ever charged without you choosing a plan first.'],
       ['Founder offer', `The first ${FOUNDER_SPOTS} shops that subscribe pay ${eur(FOUNDER_SOLO_PRICE)} a month (excl. VAT) for the Solo plan, for as long as they keep it without a break.`],
       ['Billing', 'In advance, in euros, per month or per year (the yearly plan costs about 10 months).'],
       ['Renewal', 'Your plan renews automatically for the same period until you cancel. We email you before a yearly plan renews.'],
@@ -38,14 +38,14 @@ const COPY = {
   },
   tr: {
     title: 'Abone olmadan önce',
-    sub: `Her plan ${TRIAL_DAYS} günlük ücretsiz denemeyle başlar. Ödemeler henüz açılmadı; açılmadan önce sana e-postayla haber veririz, o andan itibaren bu koşullar geçerli olur.`,
+    sub: `Erken erişimde Snippr tamamen ücretsiz. Ödemeler henüz açılmadı; açılmadan önce sana e-postayla haber veririz, o andan itibaren bu koşullar geçerli olur.`,
     names: { solo: 'Solo', salon: 'Salon', pro: 'Pro' } as Record<PlanKey, string>,
     per: (m: string, y: string, mi: string, yi: string) => `aylık ${m} ya da yıllık ${y}, %${vat} KDV (BTW) hariç (KDV dahil ${mi} ya da ${yi})`,
     proNote: ' — başlangıç fiyatı; son fiyat seninle konuşularak belirlenir',
     rows: [
       ['Satıcı', <>Snippr, Hollanda — şirket bilgileri <Link href="/imprint">künye sayfasında</Link>.</>],
       ['Fiyat', null],
-      ['Ücretsiz deneme', `${TRIAL_DAYS} gün, kart gerekmez. Deneme sonunda plan seçmezsen hiçbir ücret alınmaz.`],
+      ['Erken erişim', 'Şimdilik ücretsiz, kart gerekmez. Sen bir plan seçmeden hiçbir ücret alınmaz.'],
       ['Kurucu teklifi', `Abone olan ilk ${FOUNDER_SPOTS} işletme, Solo planını aralıksız sürdürdüğü sürece aylık ${eur(FOUNDER_SOLO_PRICE)} (KDV hariç) öder.`],
       ['Ödeme dönemi', 'Peşin, euro ile, aylık ya da yıllık (yıllık plan yaklaşık 10 ay fiyatına).'],
       ['Yenileme', 'Planın sen iptal edene kadar aynı süreyle kendiliğinden yenilenir. Yıllık plan yenilenmeden önce sana e-posta göndeririz.'],
@@ -57,14 +57,14 @@ const COPY = {
   },
   nl: {
     title: 'Voordat je een abonnement neemt',
-    sub: `Elk abonnement begint met een gratis proef van ${TRIAL_DAYS} dagen. Betalingen zijn nog niet open; voordat ze starten mailen we je, en vanaf dan gelden deze voorwaarden.`,
+    sub: `Tijdens de vroege toegang is Snippr helemaal gratis. Betalingen zijn nog niet open; voordat ze starten mailen we je, en vanaf dan gelden deze voorwaarden.`,
     names: { solo: 'Solo', salon: 'Salon', pro: 'Pro' } as Record<PlanKey, string>,
     per: (m: string, y: string, mi: string, yi: string) => `${m}/maand of ${y}/jaar excl. ${vat}% btw (${mi} of ${yi} incl. btw)`,
     proNote: ' — vanafprijs; de uiteindelijke prijs spreken we met je af',
     rows: [
       ['Verkoper', <>Snippr, Nederland — bedrijfsgegevens op de <Link href="/imprint">impressumpagina</Link>.</>],
       ['Prijs', null],
-      ['Gratis proef', `${TRIAL_DAYS} dagen, geen kaart nodig. Kies je aan het eind geen abonnement, dan wordt er niets afgeschreven.`],
+      ['Vroege toegang', 'Voorlopig gratis, geen kaart nodig. Er wordt nooit iets afgeschreven zonder dat jij eerst een abonnement kiest.'],
       ['Oprichtersaanbod', `De eerste ${FOUNDER_SPOTS} zaken die een abonnement nemen betalen ${eur(FOUNDER_SOLO_PRICE)} per maand (excl. btw) voor Solo, zolang ze het zonder onderbreking houden.`],
       ['Facturering', 'Vooraf, in euro, per maand of per jaar (het jaarabonnement kost ongeveer 10 maanden).'],
       ['Verlenging', 'Je abonnement wordt automatisch verlengd met dezelfde periode tot je opzegt. We mailen je voordat een jaarabonnement wordt verlengd.'],
@@ -76,14 +76,14 @@ const COPY = {
   },
   de: {
     title: 'Bevor du ein Abo abschließt',
-    sub: `Jeder Tarif beginnt mit einem ${TRIAL_DAYS}-tägigen kostenlosen Test. Zahlungen sind noch nicht geöffnet; bevor sie starten, schreiben wir dir, und ab dann gelten diese Bedingungen.`,
+    sub: `Im frühen Zugang ist Snippr komplett kostenlos. Zahlungen sind noch nicht geöffnet; bevor sie starten, schreiben wir dir, und ab dann gelten diese Bedingungen.`,
     names: { solo: 'Solo', salon: 'Salon', pro: 'Pro' } as Record<PlanKey, string>,
     per: (m: string, y: string, mi: string, yi: string) => `${m}/Monat oder ${y}/Jahr zzgl. ${vat} % MwSt. (${mi} oder ${yi} inkl. MwSt.)`,
     proNote: ' — Einstiegspreis; den endgültigen Preis vereinbaren wir mit dir',
     rows: [
       ['Verkäufer', <>Snippr, Niederlande — Firmendaten im <Link href="/imprint">Impressum</Link>.</>],
       ['Preis', null],
-      ['Kostenloser Test', `${TRIAL_DAYS} Tage, keine Karte nötig. Wählst du am Ende keinen Tarif, wird nichts abgebucht.`],
+      ['Früher Zugang', 'Vorerst kostenlos, keine Karte nötig. Ohne dass du einen Tarif wählst, wird nie etwas abgebucht.'],
       ['Gründerangebot', `Die ersten ${FOUNDER_SPOTS} Läden, die ein Abo abschließen, zahlen ${eur(FOUNDER_SOLO_PRICE)} im Monat (zzgl. MwSt.) für Solo, solange sie es ohne Unterbrechung behalten.`],
       ['Abrechnung', 'Im Voraus, in Euro, monatlich oder jährlich (der Jahrestarif kostet etwa 10 Monate).'],
       ['Verlängerung', 'Dein Tarif verlängert sich automatisch um denselben Zeitraum, bis du kündigst. Vor der Verlängerung eines Jahrestarifs schreiben wir dir.'],
@@ -95,14 +95,14 @@ const COPY = {
   },
   ar: {
     title: 'قبل أن تشترك',
-    sub: `تبدأ كل خطة بتجربة مجانية لمدة ${TRIAL_DAYS} يومًا. الدفع غير متاح بعد، وقبل بدئه نراسلك، ومن حينها تسري هذه الشروط.`,
+    sub: `خلال الوصول المبكر Snippr مجاني بالكامل. الدفع غير متاح بعد، وقبل بدئه نراسلك، ومن حينها تسري هذه الشروط.`,
     names: { solo: 'Solo', salon: 'Salon', pro: 'Pro' } as Record<PlanKey, string>,
     per: (m: string, y: string, mi: string, yi: string) => `${m} شهريًا أو ${y} سنويًا بدون ضريبة ${vat}% (${mi} أو ${yi} شاملة الضريبة)`,
     proNote: ' — سعر مبدئي، ونتفق معك على السعر النهائي',
     rows: [
       ['البائع', <>Snippr، هولندا — بيانات الشركة في <Link href="/imprint">صفحة البيانات القانونية</Link>.</>],
       ['السعر', null],
-      ['تجربة مجانية', `${TRIAL_DAYS} يومًا بدون بطاقة. إذا لم تختر خطة في النهاية فلن يُخصم شيء.`],
+      ['وصول مبكر', 'مجاني حاليًا بدون بطاقة. لن يُخصم شيء أبدًا قبل أن تختار خطة بنفسك.'],
       ['عرض المؤسسين', `أول ${FOUNDER_SPOTS} محلًا تشترك تدفع ${eur(FOUNDER_SOLO_PRICE)} شهريًا (بدون ضريبة) لخطة Solo طالما استمرت دون انقطاع.`],
       ['الفوترة', 'مقدمًا، باليورو، شهريًا أو سنويًا (الخطة السنوية تكلف نحو 10 أشهر).'],
       ['التجديد', 'تتجدد خطتك تلقائيًا للمدة نفسها حتى تلغيها. نراسلك قبل تجديد الخطة السنوية.'],

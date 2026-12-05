@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Rocket, Link2, KeyRound, Mail, Search, ChevronDown, Copy, Check, ArrowLeft, type LucideIcon } from 'lucide-react'
 import { SUPPORT_EMAIL } from '@/lib/site'
 import { browserSiteLng, isSiteLng, SITE_LANGS, type SiteLng } from '@/lib/site-lang'
-import { TRIAL_DAYS } from '@/lib/legal'
 
 type Lng = SiteLng
 type QA = [string, string]
@@ -32,7 +31,7 @@ const C: Record<Lng, {
         ['How do I set up my booking page?', 'Sign up, then in your dashboard add your services and prices (Services) and your working hours (Profile → Edit). Your booking page is ready right away.'],
         ['Where do I set my working hours?', 'Dashboard → Profile → Edit → Working hours. Turn off the days you are closed. Clients can only book when you are open.'],
         ['How do I add services and prices?', 'Dashboard → Services. Add a name, duration and price. Clients pick a service when they book.'],
-        ['Is Snippr free?', `Every plan is free to try for ${TRIAL_DAYS} days, no credit card needed. Nothing is charged when the trial ends.`],
+        ['Is Snippr free?', 'Yes, during early access Snippr is completely free, no card needed. Payments are not open yet: before they open we email you first, and then you decide.'],
       ]],
       ['Bookings', [
         ['How do clients book?', 'They open your link, pick a service, a day and a time, and enter their name. No app or account needed.'],
@@ -66,7 +65,7 @@ const C: Record<Lng, {
         ['Randevu sayfamı nasıl kurarım?', 'Kayıt ol, sonra panelde hizmetlerini ve fiyatlarını (Hizmetler) ve çalışma saatlerini (Profil → Düzenle) ekle. Randevu sayfan hemen hazır olur.'],
         ['Çalışma saatlerimi nereden ayarlarım?', 'Panel → Profil → Düzenle → Çalışma saatleri. Kapalı olduğun günleri kapat. Müşteriler sadece açık olduğun saatlerde randevu alabilir.'],
         ['Hizmet ve fiyat nasıl eklerim?', 'Panel → Hizmetler. Ad, süre ve fiyat gir. Müşteriler randevu alırken hizmet seçer.'],
-        ['Snippr ücretsiz mi?', `Bütün planları ${TRIAL_DAYS} gün ücretsiz deneyebilirsin, kredi kartı gerekmez. Deneme bitince ücret alınmaz.`],
+        ['Snippr ücretsiz mi?', 'Evet, erken erişimde Snippr tamamen ücretsiz, kart gerekmez. Ödemeler henüz açık değil: açılmadan önce sana e-postayla haber veririz, o zaman sen karar verirsin.'],
       ]],
       ['Randevular', [
         ['Müşteriler nasıl randevu alır?', 'Linkini açar, hizmet, gün ve saat seçer, adını yazar. Uygulama ya da üyelik gerekmez.'],
@@ -100,7 +99,7 @@ const C: Record<Lng, {
         ['Hoe stel ik mijn boekingspagina in?', 'Meld je aan en voeg in je dashboard je behandelingen en prijzen toe (Behandelingen) en je openingstijden (Profiel → Bewerken). Je boekingspagina is meteen klaar.'],
         ['Waar stel ik mijn openingstijden in?', 'Dashboard → Profiel → Bewerken → Openingstijden. Zet de dagen uit waarop je dicht bent. Klanten kunnen alleen boeken als je open bent.'],
         ['Hoe voeg ik behandelingen en prijzen toe?', 'Dashboard → Behandelingen. Vul een naam, duur en prijs in. Klanten kiezen een behandeling bij het boeken.'],
-        ['Is Snippr gratis?', `Elk abonnement kun je ${TRIAL_DAYS} dagen gratis proberen, zonder creditcard. Er wordt niets afgeschreven als de proef afloopt.`],
+        ['Is Snippr gratis?', 'Ja, tijdens de vroege toegang is Snippr helemaal gratis, zonder kaart. Betalingen zijn nog niet open: voordat ze starten mailen we je eerst, en dan beslis jij.'],
       ]],
       ['Afspraken', [
         ['Hoe boeken klanten?', 'Ze openen je link, kiezen een behandeling, een dag en een tijd, en vullen hun naam in. Geen app of account nodig.'],
@@ -134,7 +133,7 @@ const C: Record<Lng, {
         ['Wie richte ich meine Buchungsseite ein?', 'Registriere dich und trag im Dashboard deine Leistungen und Preise (Leistungen) und deine Arbeitszeiten (Profil → Bearbeiten) ein. Deine Buchungsseite ist sofort fertig.'],
         ['Wo lege ich meine Arbeitszeiten fest?', 'Dashboard → Profil → Bearbeiten → Arbeitszeiten. Schalte die Tage ab, an denen du geschlossen hast. Kunden können nur buchen, wenn du geöffnet hast.'],
         ['Wie trage ich Leistungen und Preise ein?', 'Dashboard → Leistungen. Gib Name, Dauer und Preis ein. Kunden wählen beim Buchen eine Leistung.'],
-        ['Ist Snippr kostenlos?', `Jeden Tarif kannst du ${TRIAL_DAYS} Tage kostenlos testen, ohne Kreditkarte. Nach dem Test wird nichts abgebucht.`],
+        ['Ist Snippr kostenlos?', 'Ja, im frühen Zugang ist Snippr komplett kostenlos, ohne Karte. Zahlungen sind noch nicht geöffnet: Bevor sie starten, schreiben wir dir zuerst, und dann entscheidest du.'],
       ]],
       ['Termine', [
         ['Wie buchen Kunden?', 'Sie öffnen deinen Link, wählen Leistung, Tag und Uhrzeit und geben ihren Namen ein. Keine App und kein Konto nötig.'],
@@ -168,7 +167,7 @@ const C: Record<Lng, {
         ['كيف أُعدّ صفحة الحجز؟', 'سجّل، ثم أضف في لوحتك خدماتك وأسعارك (الخدمات) وساعات عملك (الملف الشخصي ← تعديل). صفحة الحجز جاهزة فورًا.'],
         ['أين أضبط ساعات العمل؟', 'اللوحة ← الملف الشخصي ← تعديل ← ساعات العمل. أغلق الأيام التي لا تعمل فيها. لا يمكن للعملاء الحجز إلا عندما تكون مفتوحًا.'],
         ['كيف أضيف الخدمات والأسعار؟', 'اللوحة ← الخدمات. أدخل الاسم والمدة والسعر. يختار العملاء خدمة عند الحجز.'],
-        ['هل Snippr مجاني؟', `يمكنك تجربة كل الخطط مجانًا لمدة ${TRIAL_DAYS} يومًا بدون بطاقة ائتمان، ولا يُخصم شيء عند انتهاء التجربة.`],
+        ['هل Snippr مجاني؟', 'نعم، خلال الوصول المبكر Snippr مجاني بالكامل بدون بطاقة. الدفع غير متاح بعد: قبل فتحه نراسلك أولًا، ثم تقرر أنت.'],
       ]],
       ['الحجوزات', [
         ['كيف يحجز العملاء؟', 'يفتحون رابطك ويختارون خدمة ويومًا ووقتًا ويكتبون اسمهم. لا حاجة لتطبيق أو حساب.'],

@@ -21,11 +21,13 @@ export function trialDaysLeft(startedAt: unknown, now: number) {
 }
 
 type L = 'en' | 'tr' | 'nl' | 'de' | 'ar'
+// Early access: no payments yet, so the dashboard card says "free" instead of counting trial days.
+// (left/over keep their shape so the dashboard code stays the same; trialDaysLeft is kept for when payments open.)
 export const TRIAL_COPY: Record<L, { title: (plan: string) => string; left: (n: number) => string; over: string; sub: string; btn: string }> = {
-  en: { title: p => `${p} plan · free trial`, left: n => (n === 1 ? '1 day left' : `${n} days left`), over: 'Your trial has ended. You can keep using Snippr for free for now.', sub: 'No card needed. Nothing is charged when the trial ends.', btn: 'See plans' },
-  tr: { title: p => `${p} planı · ücretsiz deneme`, left: n => `${n} gün kaldı`, over: 'Deneme süren doldu. Şimdilik Snippr’ı ücretsiz kullanmaya devam edebilirsin.', sub: 'Kart gerekmez. Deneme bitince otomatik ücret alınmaz.', btn: 'Planları gör' },
-  de: { title: p => `${p}-Tarif · kostenloser Test`, left: n => (n === 1 ? 'noch 1 Tag' : `noch ${n} Tage`), over: 'Deine Testphase ist vorbei. Du kannst Snippr vorerst kostenlos weiter nutzen.', sub: 'Keine Karte nötig. Nach dem Test wird nichts abgebucht.', btn: 'Tarife ansehen' },
-  ar: { title: p => `خطة ${p} · تجربة مجانية`, left: n => `متبقٍ ${n} يوم`, over: 'انتهت تجربتك. يمكنك مواصلة استخدام Snippr مجانًا حاليًا.', sub: 'لا حاجة لبطاقة. لا يُخصم شيء عند انتهاء التجربة.', btn: 'شاهد الخطط' },
-  nl: { title: p => `${p}-abonnement · gratis proef`, left: n => (n === 1 ? 'nog 1 dag' : `nog ${n} dagen`), over: 'Je proefperiode is voorbij. Je kunt Snippr voorlopig gratis blijven gebruiken.', sub: 'Geen kaart nodig. Er wordt niets afgeschreven als de proef afloopt.', btn: 'Bekijk abonnementen' },
+  en: { title: p => `${p} plan · Early access`, left: () => "Free", over: "Snippr is completely free for now. Before payments open we email you first.", sub: "Snippr is completely free for now. Before payments open we email you first.", btn: "See plans" },
+  tr: { title: p => `${p} planı · Erken erişim`, left: () => "Ücretsiz", over: "Snippr şimdilik tamamen ücretsiz. Ödemeler açılmadan önce sana e-postayla haber veririz.", sub: "Snippr şimdilik tamamen ücretsiz. Ödemeler açılmadan önce sana e-postayla haber veririz.", btn: "Planları gör" },
+  de: { title: p => `${p}-Tarif · Früher Zugang`, left: () => "Kostenlos", over: "Snippr ist vorerst komplett kostenlos. Bevor Zahlungen starten, schreiben wir dir zuerst.", sub: "Snippr ist vorerst komplett kostenlos. Bevor Zahlungen starten, schreiben wir dir zuerst.", btn: "Tarife ansehen" },
+  ar: { title: p => `خطة ${p} · وصول مبكر`, left: () => "مجاني", over: "Snippr مجاني بالكامل حاليًا. قبل فتح الدفع نراسلك أولًا.", sub: "Snippr مجاني بالكامل حاليًا. قبل فتح الدفع نراسلك أولًا.", btn: "شاهد الخطط" },
+  nl: { title: p => `${p}-abonnement · Vroege toegang`, left: () => "Gratis", over: "Snippr is voorlopig helemaal gratis. Voordat betalingen starten mailen we je eerst.", sub: "Snippr is voorlopig helemaal gratis. Voordat betalingen starten mailen we je eerst.", btn: "Bekijk abonnementen" },
 }
 export const trialCopy = (lang: string) => TRIAL_COPY[(['tr', 'nl', 'de', 'ar'].includes(lang) ? lang : 'en') as L]

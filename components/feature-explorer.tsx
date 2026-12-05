@@ -12,12 +12,11 @@ import { ArrowRight, CalendarDays, ChevronRight, Clock3, MapPin, Plus, Scissors,
 // Every value here is a real Snippr feature; keep it that way when editing.
 
 import { L, type All, type SiteLng as Lng } from '@/lib/site-lang'
-import { TRIAL_DAYS } from '@/lib/legal'
 type Tab = { key: string; tab: string; title: string; body: string; specs: [string, string][]; points: [string, string][] }
 
 const COPY: Record<Lng, { cta: string; tabs: Tab[] }> = {
   en: {
-    cta: `Try ${TRIAL_DAYS} days free`,
+    cta: 'Start free',
     tabs: [
       {
         key: 'booking', tab: 'Booking page', title: 'Booked while\nyou cut',
@@ -46,7 +45,7 @@ const COPY: Record<Lng, { cta: string; tabs: Tab[] }> = {
     ],
   },
   tr: {
-    cta: `${TRIAL_DAYS} gün ücretsiz dene`,
+    cta: 'Ücretsiz başla',
     tabs: [
       {
         key: 'booking', tab: 'Randevu sayfası', title: 'Sen keserken\nrandevu gelir',
@@ -75,7 +74,7 @@ const COPY: Record<Lng, { cta: string; tabs: Tab[] }> = {
     ],
   },
   nl: {
-    cta: `${TRIAL_DAYS} dagen gratis proberen`,
+    cta: 'Gratis beginnen',
     tabs: [
       {
         key: 'booking', tab: 'Boekingspagina', title: 'Geboekt terwijl\nje knipt',
@@ -104,7 +103,7 @@ const COPY: Record<Lng, { cta: string; tabs: Tab[] }> = {
     ],
   },
   de: {
-    cta: `${TRIAL_DAYS} Tage kostenlos testen`,
+    cta: 'Kostenlos starten',
     tabs: [
       {
         key: 'booking', tab: 'Buchungsseite', title: 'Gebucht, während\ndu schneidest',
@@ -133,7 +132,7 @@ const COPY: Record<Lng, { cta: string; tabs: Tab[] }> = {
     ],
   },
   ar: {
-    cta: `جرّب ${TRIAL_DAYS} يومًا مجانًا`,
+    cta: 'ابدأ مجانًا',
     tabs: [
       {
         key: 'booking', tab: 'صفحة الحجز', title: 'حجوزات تصلك\nوأنت تعمل',

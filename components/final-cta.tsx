@@ -7,17 +7,16 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { CalendarCheck } from 'lucide-react'
-import { TRIAL_DAYS } from '@/lib/legal'
 import type { SiteLng } from '@/lib/site-lang'
 
 const SilkRibbon = dynamic(() => import('@/components/silk-ribbon'), { ssr: false })
 
 const COPY: Record<SiteLng, { title: string; cta: string; have: string; login: string }> = {
-  en: { title: 'Fill every chair, without picking up the phone', cta: `Try ${TRIAL_DAYS} days free`, have: 'Already have an account?', login: 'Log in' },
-  nl: { title: 'Elke stoel vol, zonder de telefoon op te nemen', cta: `${TRIAL_DAYS} dagen gratis proberen`, have: 'Heb je al een account?', login: 'Inloggen' },
-  de: { title: 'Jeder Stuhl besetzt, ohne ans Telefon zu gehen', cta: `${TRIAL_DAYS} Tage kostenlos testen`, have: 'Schon ein Konto?', login: 'Anmelden' },
-  tr: { title: 'Telefonu açmadan her koltuğu doldur', cta: `${TRIAL_DAYS} gün ücretsiz dene`, have: 'Zaten hesabın var mı?', login: 'Giriş yap' },
-  ar: { title: 'املأ كل كرسي دون أن ترد على الهاتف', cta: `جرّب ${TRIAL_DAYS} يومًا مجانًا`, have: 'لديك حساب بالفعل؟', login: 'تسجيل الدخول' },
+  en: { title: 'Fill every chair, without picking up the phone', cta: 'Start free', have: 'Already have an account?', login: 'Log in' },
+  nl: { title: 'Elke stoel vol, zonder de telefoon op te nemen', cta: 'Gratis beginnen', have: 'Heb je al een account?', login: 'Inloggen' },
+  de: { title: 'Jeder Stuhl besetzt, ohne ans Telefon zu gehen', cta: 'Kostenlos starten', have: 'Schon ein Konto?', login: 'Anmelden' },
+  tr: { title: 'Telefonu açmadan her koltuğu doldur', cta: 'Ücretsiz başla', have: 'Zaten hesabın var mı?', login: 'Giriş yap' },
+  ar: { title: 'املأ كل كرسي دون أن ترد على الهاتف', cta: 'ابدأ مجانًا', have: 'لديك حساب بالفعل؟', login: 'تسجيل الدخول' },
 }
 
 export default function FinalCta({ lng }: { lng: SiteLng }) {
