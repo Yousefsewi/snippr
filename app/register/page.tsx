@@ -11,6 +11,7 @@ import { ageFrom, MIN_AGE } from '@/lib/age'
 import { AUTH_COPY, errorText, useAuthLng } from '@/lib/auth-copy'
 import ResendConfirmation from '@/components/resend-confirmation'
 import { isPlan, PLAN_PREF_KEY } from '@/lib/plan'
+import { captureRef, storedRef } from '@/lib/referral'
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get('plan')
     if (isPlan(p)) try { localStorage.setItem(PLAN_PREF_KEY, p) } catch { /* blocked */ }
+    captureRef() // invite link straight to sign-up (?ref=)
   }, [])
   const [timezone] = useState(detectTimezone())
   const [currency] = useState(detectCurrency())
@@ -76,7 +78,7 @@ export default function RegisterPage() {
       const res = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, fullName, slug, birthDate, acceptedTerms }),
+        body: JSON.stringify({ email, password, fullName, slug, birthDate, acceptedTerms, ref: storedRef() }),
       })
       const result = await res.json()
       if (!res.ok) {

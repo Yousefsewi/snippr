@@ -3,6 +3,7 @@ import { geistSans, geistMono, notoSerif } from "@/lib/fonts";
 import "./globals.css";
 import CookieConsent from "@/components/cookie-consent";
 import TopLoader from "@/components/top-loader";
+import RefCapture from "@/components/ref-capture";
 import { SITE_URL } from "@/lib/site-url";
 
 
@@ -57,6 +58,7 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }} />
         {children}
         <CookieConsent />
+        <RefCapture />
       </body>
     </html>
   );

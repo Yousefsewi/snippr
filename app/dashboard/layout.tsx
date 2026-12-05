@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { LanguageProvider, useLang } from '@/lib/i18n'
 import { CurrencyProvider } from '@/lib/currency'
 import { ThemeProvider, useTheme } from '@/lib/theme'
-import { Bell, Newspaper, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, LifeBuoy, MoreHorizontal, Link2, type LucideIcon } from 'lucide-react'
+import { Bell, Newspaper, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, LifeBuoy, MoreHorizontal, Link2, type LucideIcon, Gift } from 'lucide-react'
 import NotificationOptIn from '@/components/notification-opt-in'
 import MobileTabBar from '@/components/mobile-tab-bar'
 import { useStored, writeStored } from '@/lib/use-stored'
@@ -340,6 +340,7 @@ function Chrome({ children }: { children: ReactNode }) {
               <p style={{ ...studioLabel, marginTop: 22 }}>{L(lang, { en: 'Settings and news', nl: 'Instellingen en nieuws', de: 'Einstellungen und News', tr: 'Ayarlar ve haberler', ar: 'الإعدادات والأخبار' })}</p>
               {([
                 { href: '/dashboard/news', label: L(lang, { en: 'What’s new', nl: 'Wat is er nieuw', de: 'Neuigkeiten', tr: 'Yenilikler', ar: 'الجديد' }), Icon: Newspaper },
+                { href: '/dashboard/invite', label: L(lang, { en: 'Invite a barber', nl: 'Nodig een kapper uit', de: 'Barbier einladen', tr: 'Arkadaşını davet et', ar: 'ادعُ حلاقًا' }), Icon: Gift },
                 { href: '/dashboard/plans', label: t.plansBilling, Icon: CreditCard },
                 { href: '/dashboard/help', label: t.help, Icon: HelpCircle },
               ]).map(({ href, label, Icon }) => {
@@ -410,6 +411,14 @@ function Chrome({ children }: { children: ReactNode }) {
         <div style={{ padding: studio ? '4px 10px 16px' : '8px 6px', borderTop: studio ? 'none' : '1px solid rgba(255,255,255,0.6)', display: 'flex', flexDirection: 'column', gap: 6 }}>
 
           {studio && !collapsed && <p style={{ ...studioLabel, marginTop: 6, marginBottom: 2 }}>{L(lang, { en: 'Account', nl: 'Account', de: 'Konto', tr: 'Hesap', ar: 'الحساب' })}</p>}
+          {/* invite a barber (lib/referral.ts) */}
+          {!studio && (
+            <Link href="/dashboard/invite" style={{ ...navLink(pathname === '/dashboard/invite'), fontSize: 14 }}
+              onMouseEnter={e => { if (pathname !== '/dashboard/invite') glassHover(e, true) }}
+              onMouseLeave={e => { if (pathname !== '/dashboard/invite') glassHover(e, false) }}>
+              <Gift size={16} strokeWidth={1.75} style={{ flexShrink: 0 }} />{!collapsed && <span>{L(lang, { en: 'Invite a barber', nl: 'Nodig een kapper uit', de: 'Barbier einladen', tr: 'Arkadaşını davet et', ar: 'ادعُ حلاقًا' })}</span>}
+            </Link>
+          )}
           {footerItems.filter(() => !studio).map((item) => {
             const isActive = pathname === item.href
             const Icon = footerIcons[item.key]
@@ -580,6 +589,7 @@ function Chrome({ children }: { children: ReactNode }) {
           { href: '/dashboard/profile', label: t.profile, Icon: User },
           { href: '/dashboard/link', label: L(lang, { en: 'Booking link', nl: 'Boekingslink', de: 'Buchungslink', tr: 'Randevu linki', ar: 'رابط الحجز' }), Icon: Link2 },
           { href: '/dashboard/addons', label: t.addons, Icon: Blocks },
+          { href: '/dashboard/invite', label: L(lang, { en: 'Invite a barber', nl: 'Nodig een kapper uit', de: 'Barbier einladen', tr: 'Arkadaşını davet et', ar: 'ادعُ حلاقًا' }), Icon: Gift },
           { href: '/dashboard/plans', label: t.plansBilling, Icon: CreditCard },
           { href: '/dashboard/settings', label: t.settings, Icon: Settings },
           { href: '/dashboard/help', label: t.help, Icon: HelpCircle },

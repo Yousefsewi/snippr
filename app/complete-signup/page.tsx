@@ -11,6 +11,7 @@ import { AUTH_COPY, errorText, useAuthLng } from '@/lib/auth-copy'
 import { ageFrom, MIN_AGE } from '@/lib/age'
 import { AuthShell } from '@/components/auth-shell'
 import SignupPrivacyNotice from '@/components/signup-privacy-notice'
+import { storedRef } from '@/lib/referral'
 
 export default function CompleteSignup() {
   const router = useRouter()
@@ -44,7 +45,7 @@ export default function CompleteSignup() {
       const res = await fetch('/api/complete-signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
-        body: JSON.stringify({ birthDate, acceptedTerms }),
+        body: JSON.stringify({ birthDate, acceptedTerms, ref: storedRef() }),
       })
       const result = await res.json()
       if (!res.ok) {
