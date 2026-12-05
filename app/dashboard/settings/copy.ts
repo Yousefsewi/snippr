@@ -123,5 +123,17 @@ export const DICT: TxDict = {
     "de": "Schlichtes Weiß, flache Karten und Knöpfe",
     "tr": "Düz beyaz, sade kartlar ve butonlar",
     "ar": "أبيض بسيط وبطاقات وأزرار مسطحة"
+  },
+  "Studio": {
+    "nl": "Studio",
+    "de": "Studio",
+    "tr": "Stüdyo",
+    "ar": "استوديو"
+  },
+  "Soft mint and grey, one white card, pastel calendar": {
+    "nl": "Zacht mint en grijs, één witte kaart, pastelkleurige agenda",
+    "de": "Sanftes Mint und Grau, eine weiße Karte, Kalender in Pastell",
+    "tr": "Yumuşak nane ve gri, tek beyaz kart, pastel takvim",
+    "ar": "نعناعي ورمادي هادئ، بطاقة بيضاء واحدة، تقويم بألوان الباستيل"
   }
 }

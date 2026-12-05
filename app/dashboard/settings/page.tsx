@@ -265,11 +265,28 @@ export default function SettingsPage() {
                 }}
               >
                 {/* preview: the wash with two glass tiles on it */}
+                {s.key === 'studio' ? (
+                  // studio preview: mint wall, a mini menu with a white active pill, one white card with pastel bookings
+                  <div style={{ background: s.wash, height: 92, padding: '10px 10px 10px 12px', display: 'flex', gap: 8, borderBottom: '1px solid #f0f0ee' }}>
+                    <div style={{ width: 48, display: 'flex', flexDirection: 'column', gap: 5, paddingTop: 4 }}>
+                      {[0, 1, 2, 3].map(i => <div key={i} style={{ height: 8, borderRadius: 4, background: i === 1 ? '#ffffff' : 'rgba(17,17,17,0.10)', boxShadow: i === 1 ? '0 1px 2px rgba(16,24,40,0.08)' : 'none', width: i === 1 ? 48 : 38 }} />)}
+                    </div>
+                    <div style={{ flex: 1, background: '#ffffff', borderRadius: 10, boxShadow: '0 1px 2px rgba(16,24,40,0.05)', padding: 8, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
+                      {['#ece8fd', '#111111', '#dcf5e1', '#fdf0d0'].map((c, i) => (
+                        <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <div style={{ height: 6, borderRadius: 2, background: i === 1 ? '#111111' : '#f1f1f1' }} />
+                          <div style={{ height: 22 + (i % 2) * 10, borderRadius: 4, background: i === 1 ? '#dfeefc' : c, marginTop: i * 4 }} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
                 <div style={{ background: s.pageWash, height: 92, padding: 14, display: 'flex', gap: 8, alignItems: 'flex-end', borderBottom: '1px solid #f0f0ee', ...s.vars } as React.CSSProperties}>
                   <div style={{ ...glass(true), width: 64, height: 40, borderRadius: 12 }} />
                   <div style={{ ...glass(), width: 64, height: 40, borderRadius: 12 }} />
                   <div style={{ marginLeft: 'auto', width: 22, height: 22, borderRadius: 7, background: s.accent }} />
                 </div>
+                )}
                 <div className="flex items-center justify-between px-4 py-3">
                   <div>
                     <p style={{ fontSize: 14, fontWeight: 600, color: '#37352f', margin: 0 }}>{tx(s.label)}</p>

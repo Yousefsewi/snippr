@@ -10,7 +10,7 @@ export const GLASS_BG_ACTIVE = 'linear-gradient(145deg, rgba(255,255,255,0.95), 
 // Salon styles: the colour wash behind the glass and the accent colours.
 // "salon" = soft pastels for hair salons, "barber" = black / graphite / white for barbershops.
 export interface SalonStyle {
-  key: 'salon' | 'barber' | 'white'
+  key: 'salon' | 'barber' | 'white' | 'studio'
   label: string
   sub: string
   wash: string      // behind the sidebar tiles
@@ -42,6 +42,23 @@ export const SALON_STYLES: SalonStyle[] = [
       '--card-bg': '#ffffff', '--card-bg-active': '#ffffff', '--card-blur': 'none',
       '--card-border': '1px solid #e7e7e4', '--card-shadow': 'none', '--card-shadow-active': 'none',
       '--tile-bg': 'transparent', '--tile-bg-active': '#efefed', '--tile-bg-hover': '#f3f3f1',
+      '--tile-border': '1px solid transparent', '--tile-shadow': 'none', '--tile-lift': 'none',
+      '--btn-radius': '10px',
+    },
+  },
+  {
+    // "Studio": a soft mint-to-grey wall, the menu sits straight on it (white pill for the active
+    // item), the page is one white rounded card floating on the wall; the calendar switches to its
+    // own look (pastel cards, black "today" header, black time line). See app/dashboard/layout.tsx
+    // and app/dashboard/calendar/page.tsx (STUDIO).
+    key: 'studio', label: 'Studio', sub: 'Soft mint and grey, one white card, pastel calendar',
+    wash: 'radial-gradient(120% 70% at 0% 0%, #d9eee6 0%, rgba(217,238,230,0) 60%), linear-gradient(180deg, #e6edeb 0%, #ebebeb 55%, #e9e9e9 100%)',
+    pageWash: '#ffffff',
+    accent: '#111111', accent2: '#3a3a3a',
+    vars: {
+      '--card-bg': '#ffffff', '--card-bg-active': '#ffffff', '--card-blur': 'none',
+      '--card-border': '1px solid #ededed', '--card-shadow': 'none', '--card-shadow-active': '0 1px 2px rgba(16,24,40,0.06)',
+      '--tile-bg': 'transparent', '--tile-bg-active': '#ffffff', '--tile-bg-hover': 'rgba(255,255,255,0.55)',
       '--tile-border': '1px solid transparent', '--tile-shadow': 'none', '--tile-lift': 'none',
       '--btn-radius': '10px',
     },

@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { LanguageProvider, useLang } from '@/lib/i18n'
 import { CurrencyProvider } from '@/lib/currency'
 import { ThemeProvider, useTheme } from '@/lib/theme'
-import { Bell, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, LifeBuoy, MoreHorizontal, Link2, type LucideIcon } from 'lucide-react'
+import { Bell, Newspaper, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, LifeBuoy, MoreHorizontal, Link2, type LucideIcon } from 'lucide-react'
 import NotificationOptIn from '@/components/notification-opt-in'
 import MobileTabBar from '@/components/mobile-tab-bar'
 import { useStored, writeStored } from '@/lib/use-stored'
@@ -72,6 +72,8 @@ function Chrome({ children }: { children: ReactNode }) {
   const servicesOn = useStored('snippr:services') !== 'off'
   // Salon style (Settings → Salon style): pastel hair salon or black/grey barbershop
   const salonStyle = getSalonStyle(useStored(SALON_STYLE_KEY))
+  // Studio style: the menu sits straight on a mint/grey wall and the page floats as one white card
+  const studio = salonStyle.key === 'studio'
 
   // Full-bleed dashboard views render their own background — no narrow centered box
   const fullBleed = pathname === '/dashboard/calendar' || pathname === '/dashboard/appointments' || pathname === '/dashboard/plans' || pathname === '/dashboard' || pathname === '/dashboard/profile' || pathname === '/dashboard/link'
@@ -136,7 +138,14 @@ function Chrome({ children }: { children: ReactNode }) {
     margin: '0 0 8px', padding: '0 8px',
   }
   // iOS "liquid glass": every item is its own frosted tile; the active one is brighter
-  const navLink = (active: boolean): React.CSSProperties => ({
+  const navLink = (active: boolean): React.CSSProperties => studio ? ({
+    display: 'flex', alignItems: 'center', gap: 10,
+    padding: '7px 10px', borderRadius: 10, textDecoration: 'none',
+    background: active ? '#ffffff' : 'transparent', border: 'none',
+    boxShadow: active ? '0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.05)' : 'none',
+    color: active ? '#111111' : '#3b3f3e', fontSize: 13, fontWeight: active ? 600 : 500,
+    transition: 'background 0.18s', whiteSpace: 'nowrap',
+  }) : ({
     ...glass(active, 'tile'),
     display: 'flex', alignItems: 'center', gap: 9,
     padding: '8px 10px', borderRadius: 14, textDecoration: 'none',
@@ -145,16 +154,19 @@ function Chrome({ children }: { children: ReactNode }) {
     transition: 'background 0.18s, box-shadow 0.18s, transform 0.18s', whiteSpace: 'nowrap',
   })
 
+  // studio: small grey group titles ("Main menu", "Settings and news", "Account")
+  const studioLabel: React.CSSProperties = { fontSize: 11.5, fontWeight: 500, color: '#8a8f8d', margin: '14px 0 6px', padding: '0 10px' }
+
   return (
-    <div dir={isRTL ? 'rtl' : 'ltr'} style={{ display: 'flex', minHeight: '100vh', background: '#f7f7f5', color: '#37352f', fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 500, ['--accent' as string]: salonStyle.key === 'barber' ? salonStyle.accent : theme.accent, ['--accent-2' as string]: salonStyle.accent2, ['--glass-wash' as string]: salonStyle.wash, ['--glass-page-wash' as string]: salonStyle.pageWash, ...salonStyle.vars } as React.CSSProperties}>
+    <div dir={isRTL ? 'rtl' : 'ltr'} className={studio ? 'studio-root' : undefined} style={{ display: 'flex', minHeight: '100vh', background: studio ? salonStyle.wash : '#f7f7f5', ['--main-gap' as string]: studio ? '20px' : '0px', color: '#37352f', fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontWeight: 500, ['--accent' as string]: salonStyle.key === 'barber' ? salonStyle.accent : theme.accent, ['--accent-2' as string]: salonStyle.accent2, ['--glass-wash' as string]: salonStyle.wash, ['--glass-page-wash' as string]: salonStyle.pageWash, ...salonStyle.vars } as React.CSSProperties}>
 
       {/* ── Sidebar (Notion light) — on phones the bottom tab bar replaces it ── */}
       <aside className="max-md:!hidden" style={{
         width: collapsed ? 56 : 250,
         flexShrink: 0,
         // soft colour wash behind the glass tiles so the frosting is visible
-        background: GLASS_WASH,
-        borderRight: '1px solid #e9e9e7',
+        background: studio ? 'transparent' : GLASS_WASH,
+        borderRight: studio ? 'none' : '1px solid #e9e9e7',
         display: 'flex',
         flexDirection: 'column',
         position: 'fixed',
@@ -169,8 +181,8 @@ function Chrome({ children }: { children: ReactNode }) {
         <div style={{
           display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between',
           flexDirection: collapsed ? 'column' : 'row', gap: collapsed ? 8 : 0,
-          padding: collapsed ? '14px 0 10px' : '14px 12px 10px',
-          borderBottom: '1px solid #e9e9e7',
+          padding: collapsed ? '14px 0 10px' : studio ? '20px 14px 8px 18px' : '14px 12px 10px',
+          borderBottom: studio ? 'none' : '1px solid #e9e9e7',
         }}>
           <Link href="/dashboard" title={L(lang, { en: 'Home', nl: 'Home', de: 'Startseite', tr: 'Ana sayfa', ar: 'الرئيسية' })} aria-label={L(lang, { en: 'Dashboard home', nl: 'Dashboard-home', de: 'Dashboard-Startseite', tr: 'Panel ana sayfası', ar: 'الصفحة الرئيسية للوحة' })} style={{ display: 'flex', alignItems: 'center', gap: 10, overflow: 'hidden', textDecoration: 'none', cursor: 'pointer' }}>
             {collapsed ? (
@@ -179,8 +191,8 @@ function Chrome({ children }: { children: ReactNode }) {
             ) : (
               <div style={{ overflow: 'hidden' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/logo.svg" alt="Snippr" style={{ height: 24, width: 'auto', display: 'block', margin: '2px 0 3px' }} />
-                <p style={{ fontSize: 12, color: '#9b9a97', margin: 0 }}>{L(lang, { en: 'Book smarter', nl: 'Slimmer boeken', de: 'Smarter buchen', tr: 'Akıllı randevu', ar: 'احجز بذكاء' })}</p>
+                <img src="/logo.svg" alt="Snippr" style={{ height: studio ? 22 : 24, width: 'auto', display: 'block', margin: '2px 0 3px' }} />
+                {!studio && <p style={{ fontSize: 12, color: '#9b9a97', margin: 0 }}>{L(lang, { en: 'Book smarter', nl: 'Slimmer boeken', de: 'Smarter buchen', tr: 'Akıllı randevu', ar: 'احجز بذكاء' })}</p>}
               </div>
             )}
           </Link>
@@ -197,10 +209,10 @@ function Chrome({ children }: { children: ReactNode }) {
         </div>
 
         {/* Scrollable middle */}
-        <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: '8px 6px', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', padding: studio ? '4px 10px' : '8px 6px', display: 'flex', flexDirection: 'column', gap: 4 }}>
 
-          {/* Search (Riter-style) */}
-          {collapsed ? (
+          {/* Search (Riter-style); the studio menu has none */}
+          {studio ? null : collapsed ? (
             <button style={{ ...glass(false, 'tile'), display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 0', borderRadius: 14, cursor: 'pointer', marginBottom: 4 }}>
               <Search size={16} strokeWidth={1.75} color="#9b9a97" />
             </button>
@@ -216,7 +228,8 @@ function Chrome({ children }: { children: ReactNode }) {
 
 
           {/* Main nav */}
-          <nav style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {studio && !collapsed && <p style={{ ...studioLabel, marginTop: 10 }}>{L(lang, { en: 'Main menu', nl: 'Hoofdmenu', de: 'Hauptmenü', tr: 'Ana menü', ar: 'القائمة الرئيسية' })}</p>}
+          <nav style={{ display: 'flex', flexDirection: 'column', gap: studio ? 2 : 6 }}>
             {navItems.filter(item => item.key !== 'services' || servicesOn).map((item) => {
               const isActive = pathname === item.href || (item.href === '/dashboard/addons' && (pathname.startsWith('/dashboard/addons') || pathname === '/dashboard/messages'))
               const Icon = navIcons[item.key]
@@ -227,17 +240,17 @@ function Chrome({ children }: { children: ReactNode }) {
                 >
                   {collapsed
                     ? <Icon size={17} strokeWidth={1.75} style={{ flexShrink: 0 }} />
-                    : <><Icon size={17} strokeWidth={1.75} style={{ flexShrink: 0, color: isActive ? '#37352f' : '#9b9a97' }} /><span>{t[item.key]}</span></>}
+                    : <><Icon size={studio ? 15 : 17} strokeWidth={1.75} style={{ flexShrink: 0, color: studio ? '#3b3f3e' : isActive ? '#37352f' : '#9b9a97' }} /><span>{t[item.key]}</span></>}
                 </Link>
               )
             })}
           </nav>
 
           {/* Notifications */}
-          <div style={{ position: 'relative', marginTop: 4 }}>
+          <div style={{ position: 'relative', marginTop: studio ? 2 : 4 }}>
           <button
             onClick={() => setShowNotif(!showNotif)}
-            style={{
+            style={studio ? { ...navLink(showNotif), width: '100%', cursor: 'pointer', textAlign: 'left', justifyContent: collapsed ? 'center' : undefined, fontFamily: 'inherit' } : {
               ...glass(showNotif, 'tile'),
               display: 'flex', alignItems: 'center', gap: 8, width: '100%',
               padding: '8px 10px', borderRadius: 14, cursor: 'pointer',
@@ -248,13 +261,13 @@ function Chrome({ children }: { children: ReactNode }) {
             onMouseEnter={e => { if (!showNotif) glassHover(e, true) }}
             onMouseLeave={e => { if (!showNotif) glassHover(e, false) }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}>
+            <svg width={studio ? 15 : 16} height={studio ? 15 : 16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={studio ? 1.75 : 2} style={{ flexShrink: 0 }}>
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
             {!collapsed && <span style={{ flex: 1 }}>{t.notifications}</span>}
             {!collapsed && unreadCount > 0 && (
-              <span style={{ background: '#eb5757', color: '#fff', fontSize: 10, fontWeight: 600, borderRadius: 20, padding: '1px 6px' }}>{unreadCount}</span>
+              <span style={studio ? { background: '#111111', color: '#fff', fontSize: 10, fontWeight: 600, borderRadius: 99, minWidth: 16, height: 16, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px' } : { background: '#eb5757', color: '#fff', fontSize: 10, fontWeight: 600, borderRadius: 20, padding: '1px 6px' }}>{unreadCount}</span>
             )}
             {collapsed && unreadCount > 0 && (
               <span style={{ position: 'absolute', marginLeft: 14, marginTop: -10, width: 7, height: 7, borderRadius: '50%', background: '#eb5757' }} />
@@ -321,7 +334,35 @@ function Chrome({ children }: { children: ReactNode }) {
           )}
           </div>
 
-          {!collapsed && (
+          {/* studio: "Settings and news" group instead of the today widget and the upgrade card */}
+          {studio && !collapsed && (
+            <>
+              <p style={{ ...studioLabel, marginTop: 22 }}>{L(lang, { en: 'Settings and news', nl: 'Instellingen en nieuws', de: 'Einstellungen und News', tr: 'Ayarlar ve haberler', ar: 'الإعدادات والأخبار' })}</p>
+              {([
+                { href: '/dashboard/news', label: L(lang, { en: 'What’s new', nl: 'Wat is er nieuw', de: 'Neuigkeiten', tr: 'Yenilikler', ar: 'الجديد' }), Icon: Newspaper },
+                { href: '/dashboard/plans', label: t.plansBilling, Icon: CreditCard },
+                { href: '/dashboard/help', label: t.help, Icon: HelpCircle },
+              ]).map(({ href, label, Icon }) => {
+                const isActive = pathname === href || (href === '/dashboard/news' && pathname.startsWith('/dashboard/news'))
+                return (
+                  <Link key={href} href={href} style={navLink(isActive)}
+                    onMouseEnter={e => { if (!isActive) glassHover(e, true) }}
+                    onMouseLeave={e => { if (!isActive) glassHover(e, false) }}>
+                    <Icon size={15} strokeWidth={1.75} style={{ flexShrink: 0, color: '#3b3f3e' }} /><span>{label}</span>
+                  </Link>
+                )
+              })}
+              <div style={{ marginTop: 'auto', paddingTop: 16 }}>
+                <Link href="/dashboard/settings" style={navLink(pathname === '/dashboard/settings')}
+                  onMouseEnter={e => { if (pathname !== '/dashboard/settings') glassHover(e, true) }}
+                  onMouseLeave={e => { if (pathname !== '/dashboard/settings') glassHover(e, false) }}>
+                  <Settings size={15} strokeWidth={1.75} style={{ flexShrink: 0, color: '#3b3f3e' }} /><span>{t.settings}</span>
+                </Link>
+              </div>
+            </>
+          )}
+
+          {!collapsed && !studio && (
             <>
               {/* Today's calendar widget */}
               <div style={{ marginTop: 14 }}>
@@ -366,9 +407,10 @@ function Chrome({ children }: { children: ReactNode }) {
         </div>
 
         {/* Footer */}
-        <div style={{ padding: '8px 6px', borderTop: '1px solid rgba(255,255,255,0.6)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ padding: studio ? '4px 10px 16px' : '8px 6px', borderTop: studio ? 'none' : '1px solid rgba(255,255,255,0.6)', display: 'flex', flexDirection: 'column', gap: 6 }}>
 
-          {footerItems.map((item) => {
+          {studio && !collapsed && <p style={{ ...studioLabel, marginTop: 6, marginBottom: 2 }}>{L(lang, { en: 'Account', nl: 'Account', de: 'Konto', tr: 'Hesap', ar: 'الحساب' })}</p>}
+          {footerItems.filter(() => !studio).map((item) => {
             const isActive = pathname === item.href
             const Icon = footerIcons[item.key]
             return (
@@ -385,7 +427,7 @@ function Chrome({ children }: { children: ReactNode }) {
 
           {/* User profile card + menu */}
           {!collapsed ? (
-            <div style={{ position: 'relative', marginTop: 8 }}>
+            <div style={{ position: 'relative', marginTop: studio ? 0 : 8 }}>
 
               {/* Pop-up menu */}
               {showProfileMenu && (
@@ -446,17 +488,17 @@ function Chrome({ children }: { children: ReactNode }) {
                 </>
               )}
 
-              <div style={{ ...glass(true), display: 'flex', alignItems: 'center', gap: 4, padding: '7px 7px 7px 10px', borderRadius: 18 }}>
+              <div style={studio ? { display: 'flex', alignItems: 'center', gap: 4, padding: '6px 4px 6px 8px', borderRadius: 12 } : { ...glass(true), display: 'flex', alignItems: 'center', gap: 4, padding: '7px 7px 7px 10px', borderRadius: 18 }}>
                 {/* avatar + name → profile */}
                 <Link href="/dashboard/profile" style={{ display: 'flex', alignItems: 'center', gap: 9, flex: 1, minWidth: 0, textDecoration: 'none', borderRadius: 10 }}>
-                  <div style={{ width: 32, height: 32, borderRadius: 9, overflow: 'hidden', flexShrink: 0, background: '#f7f7f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: 32, height: 32, borderRadius: studio ? 99 : 9, overflow: 'hidden', flexShrink: 0, background: studio ? '#ffffff' : '#f7f7f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {me.photo
                       ? <img src={me.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       : <span style={{ fontSize: 15, fontWeight: 700, color: '#787774' }}>{(me.name || me.email || '?').charAt(0).toUpperCase()}</span>}
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <p style={{ fontSize: 13.5, fontWeight: 600, color: '#37352f', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{me.name || (L(lang, { en: 'Your account', nl: 'Je account', de: 'Dein Konto', tr: 'Hesabın', ar: 'حسابك' }))}</p>
-                    <p style={{ fontSize: 12, color: '#9b9a97', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{me.email}</p>
+                    <p style={{ fontSize: studio ? 12.5 : 13.5, fontWeight: 600, color: studio ? '#111111' : '#37352f', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{me.name || (L(lang, { en: 'Your account', nl: 'Je account', de: 'Dein Konto', tr: 'Hesabın', ar: 'حسابك' }))}</p>
+                    <p style={{ fontSize: studio ? 11 : 12, color: studio ? '#8a8f8d' : '#9b9a97', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{me.email}</p>
                   </div>
                 </Link>
                 {/* ... → menu */}
@@ -487,7 +529,16 @@ function Chrome({ children }: { children: ReactNode }) {
       </aside>
 
       {/* ── Main ── */}
-      <main className="min-w-0 max-md:!ml-0 max-md:!rounded-none max-md:!border-0 max-md:!shadow-none max-md:pb-[var(--tabbar-h)]" style={{
+      <main className="min-w-0 max-md:!m-0 max-md:!rounded-none max-md:!border-0 max-md:!shadow-none max-md:pb-[var(--tabbar-h)]" style={studio ? {
+        // studio: one white rounded card floating on the wall, 10px from every edge
+        marginTop: 10, marginRight: 10, marginBottom: 10, marginLeft: collapsed ? 56 : 250,
+        flex: 1, transition: 'margin-left 0.2s ease',
+        minHeight: 'calc(100vh - 20px)',
+        background: '#ffffff', borderRadius: 16,
+        border: '1px solid rgba(16,24,40,0.05)',
+        boxShadow: '0 1px 2px rgba(16,24,40,0.04), 0 12px 32px -16px rgba(16,24,40,0.12)',
+        overflow: 'hidden',
+      } : {
         marginLeft: collapsed ? 56 : 250,
         flex: 1,
         transition: 'margin-left 0.2s ease',
@@ -507,6 +558,9 @@ function Chrome({ children }: { children: ReactNode }) {
           </div>
         )}
       </main>
+
+      {/* studio: on phones the white card fills the screen, so no gap to subtract */}
+      {studio && <style>{`@media (max-width: 767px){ .studio-root{ --main-gap: 0px !important } }`}</style>}
 
       {/* ── Phone navigation ── */}
       <MobileTabBar

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Ban, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock, Columns3, Columns4, Plane, Plus, Square, Trash2, CalendarPlus, RotateCw, Hourglass,
+  Ban, Check, CheckCircle2, MoreHorizontal, Pencil, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Clock, Columns3, Columns4, Plane, Plus, Square, Trash2, CalendarPlus, RotateCw, Hourglass,
   type LucideIcon,
 } from 'lucide-react'
 import { FIRST_VISIT_DISCOUNT } from '@/lib/features'
@@ -17,6 +17,8 @@ import { blockName, blockReason, isBlock } from '@/lib/blocks'
 import { addOwnAppointment, saveErrorKind } from '@/lib/owner-appointments'
 import { kindForStatus, notifyStatus } from '@/lib/notify-status'
 import { SITE_LOCALE, toSiteLng } from '@/lib/site-lang'
+import { useStored } from '@/lib/use-stored'
+import { SALON_STYLE_KEY } from '@/lib/glass'
 
 interface Appointment {
   id: string
@@ -116,6 +118,30 @@ const EV: Record<string, { bg: string; text: string; bar: string }> = {
 }
 const evColor = (s: string) => EV[s] ?? EV.completed
 const BLOCK_BG = 'repeating-linear-gradient(135deg, #f1f1ef 0 6px, #e8e8e5 6px 12px)'
+
+// ── Studio style (Settings → Salon style → Studio): pastel cards coloured per service, black
+// "today" header, black time line with a time pill, round pencil buttons under each day ──
+const PASTELS = [
+  { bg: '#ece8fd', line: '#ddd5fb', text: '#4b3f8f', btn: '#ddd6fc' }, // lilac
+  { bg: '#dfeefc', line: '#cde3fa', text: '#2a5a8c', btn: '#d3e6fb' }, // sky
+  { bg: '#fdf0d0', line: '#f9e3ad', text: '#8a6316', btn: '#fbe7b9' }, // butter
+  { bg: '#dcf5e1', line: '#c6eccf', text: '#2b6b3c', btn: '#cdeed5' }, // mint
+  { bg: '#fde3ea', line: '#fbd0dc', text: '#8f3550', btn: '#fbd6e0' }, // rose
+]
+const pastelFor = (key: string) => {
+  let h = 0
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return PASTELS[h % PASTELS.length]
+}
+const STUDIO_FILTERS = ['all', 'confirmed', 'pending', 'completed', 'cancelled'] as const
+type StudioFilter = typeof STUDIO_FILTERS[number]
+const STUDIO_COPY: Record<string, { all: string; cal: string; thisWeek: string }> = {
+  en: { all: 'All', cal: 'Calendar', thisWeek: 'This week' },
+  tr: { all: 'Tümü', cal: 'Takvim', thisWeek: 'Bu hafta' },
+  nl: { all: 'Alle', cal: 'Agenda', thisWeek: 'Deze week' },
+  de: { all: 'Alle', cal: 'Kalender', thisWeek: 'Diese Woche' },
+  ar: { all: 'الكل', cal: 'التقويم', thisWeek: 'هذا الأسبوع' },
+}
 
 const hhmm = (iso: string | Date) => {
   const d = new Date(iso)
@@ -219,7 +245,13 @@ export default function CalendarPage() {
   const [services, setServices] = useState<Service[]>([])
   const [hours, setHours] = useState<Hours>(DEFAULT_HOURS)
   const [barberId, setBarberId] = useState<string | null>(null)
+  const [barberName, setBarberName] = useState('')
   const now = new Date()
+  // Studio style: its own calendar look + status filter chips
+  const studio = useStored(SALON_STYLE_KEY) === 'studio'
+  const sc = STUDIO_COPY[lng] ?? STUDIO_COPY.en
+  const [studioFilter, setStudioFilter] = useState<StudioFilter>('all')
+  const shown = (a: Appointment) => !studio || studioFilter === 'all' || isBlock(a) || a.status === studioFilter
 
   const reload = async (bid: string) => {
     const { data } = await supabase.from('appointments').select('*, services(name, price)').eq('barber_id', bid)
@@ -232,9 +264,10 @@ export default function CalendarPage() {
     ;(async () => {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) return
-      const { data: barber } = await supabase.from('barbers').select('id, working_hours').eq('user_id', user.id).single()
+      const { data: barber } = await supabase.from('barbers').select('id, working_hours, name').eq('user_id', user.id).single()
       if (!barber || !active) return
       setBarberId(barber.id)
+      setBarberName(barber.name ?? '')
       if (barber.working_hours) setHours(barber.working_hours as Hours)
       const [{ data }, { data: svc }] = await Promise.all([
         supabase.from('appointments').select('*, services(name, price)').eq('barber_id', barber.id),
@@ -505,13 +538,20 @@ export default function CalendarPage() {
 
   /* ── time grid column ── */
   const renderTimeColumn = (date: Date) => {
-    const dayAppts = (apptsByDay[toKey(date)] ?? []).filter(a => a.status !== 'cancelled' || !isBlock(a))
+    const dayAppts = (apptsByDay[toKey(date)] ?? []).filter(a => (a.status !== 'cancelled' || !isBlock(a)) && shown(a))
     const h = hours[DAY_KEYS[date.getDay()]]
     return (
-      <div key={toKey(date)} data-day={toKey(date)} className="relative min-w-0 flex-1 border-l border-[#ededec]"
+      <div key={toKey(date)} data-day={toKey(date)} className={`relative min-w-0 flex-1 border-l ${studio ? 'border-[#efefef]' : 'border-[#ededec]'}`}
         style={!h?.open ? { background: 'repeating-linear-gradient(135deg, transparent 0 8px, rgba(0,0,0,0.025) 8px 16px)' } : undefined}>
-        {HOURS.map(hr => <div key={hr} className="border-b border-[#f1f1ef]" style={{ height: HOUR_H }} />)}
-        {toKey(date) === todayKey && now.getHours() >= RANGE_START && now.getHours() < RANGE_END && (
+        {HOURS.map(hr => <div key={hr} className={`border-b ${studio ? 'border-[#f2f2f2]' : 'border-[#f1f1ef]'}`} style={{ height: HOUR_H }} />)}
+        {studio && toKey(date) === todayKey && now.getHours() >= RANGE_START && now.getHours() < RANGE_END && (
+          // studio: a thin black line across today with the time in a black pill on its left edge
+          <div className="pointer-events-none absolute right-0 left-0 z-30 flex items-center" style={{ top: (now.getHours() + now.getMinutes() / 60 - RANGE_START) * HOUR_H }}>
+            <span className="absolute -left-[22px] -translate-y-px rounded-full bg-[#111] px-[7px] py-[2px] text-[10px] font-semibold leading-none text-white tabular-nums">{now.getHours()}:{String(now.getMinutes()).padStart(2, '0')}</span>
+            <span className="h-[1.5px] flex-1 bg-[#111]" />
+          </div>
+        )}
+        {!studio && toKey(date) === todayKey && now.getHours() >= RANGE_START && now.getHours() < RANGE_END && (
           <div className="pointer-events-none absolute right-0 left-0 z-10 flex items-center" style={{ top: (now.getHours() + now.getMinutes() / 60 - RANGE_START) * HOUR_H }}>
             <span className="-ml-1 h-2 w-2 rounded-full bg-[#e5484d]" /><span className="h-px flex-1 bg-[#e5484d]" />
           </div>
@@ -555,6 +595,32 @@ export default function CalendarPage() {
               </div>
             )
           }
+          if (studio) {
+            const p = pastelFor(a.services?.name ?? a.customer_name)
+            const off = a.status === 'cancelled'
+            return (
+              <div key={a.id} onPointerDown={e => startDrag(e, a, 'move')} title={t.dragHint}
+                onClick={() => { if (!dragMoved.current) { setConfirmCancel(false); setOpenAppt(a) } }}
+                role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter') setOpenAppt(a) }}
+                className="group absolute right-[3px] left-[3px] flex cursor-grab select-none flex-col overflow-hidden rounded-[6px] px-2 py-[5px]"
+                style={{ top, height, background: off ? '#f3f3f3' : p.bg, color: off ? '#9a9a9a' : p.text, boxShadow: `inset 0 0 0 1px ${off ? '#ebebeb' : p.line}`, opacity: drag?.id === a.id && ghost ? 0.35 : 1 }}>
+                <div className="flex items-start justify-between gap-1">
+                  <p className={`truncate text-[11px] font-medium leading-[1.3] text-[#2b2b2b] ${off ? 'line-through opacity-60' : ''}`}>{a.services?.name || a.customer_name}</p>
+                  <MoreHorizontal size={12} className="mt-[1px] flex-shrink-0 opacity-60" />
+                </div>
+                {height >= 36 && <p className="truncate text-[10px] leading-[1.35] opacity-80">{a.services?.name ? `${a.customer_name} · ` : ''}{hhmm(a.start_time)} - {hhmm(a.end_time)}</p>}
+                {height >= 74 && (a.status === 'confirmed' || a.status === 'completed') && (
+                  <div className="mt-auto flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-[6px] py-[2px] text-[9.5px] font-medium text-[#3a3a3a] shadow-[0_1px_1px_rgba(0,0,0,0.04)]">
+                      <CheckCircle2 size={10} className="text-[#3a3a3a]" /> {t.st[a.status]}
+                    </span>
+                    <MoreHorizontal size={12} className="opacity-50" />
+                  </div>
+                )}
+                <span onPointerDown={e => startDrag(e, a, 'resize')} className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize" />
+              </div>
+            )
+          }
           const c = evColor(a.status)
           return (
             <div key={a.id} onPointerDown={e => startDrag(e, a, 'move')} title={t.dragHint}
@@ -587,10 +653,45 @@ export default function CalendarPage() {
   const jumps = moreJumps ? [6, 8, 12, 26] : [1, 2, 3, 4, 5]
 
   return (
-    <div className="flex flex-col bg-white" style={{ height: 'calc(100dvh - var(--tabbar-h))', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' }}>
+    <div className="flex flex-col bg-white" style={{ height: 'calc(100dvh - var(--tabbar-h) - var(--main-gap, 0px))', fontFamily: studio ? 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' : '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif' }}>
+
+      {/* ── STUDIO HEADER: breadcrumb, big date range, status chips ── */}
+      {studio && (
+        <div className="px-6 pt-4">
+          <div className="flex items-center gap-1.5 rounded-[10px] border border-[#efefef] px-3 py-2 text-[12px]">
+            <span className="truncate text-[#8a8f8d]">{barberName || 'Snippr'}</span>
+            <ChevronRight size={13} className="text-[#b5b5b5]" />
+            <Clock size={13} className="text-[#111]" />
+            <span className="font-medium text-[#111]">{sc.cal}</span>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#111]">
+              {view === 'month' ? title
+                : view === 'day' ? anchor.toLocaleDateString(locale, { day: '2-digit', month: 'long', year: 'numeric' })
+                : columns[0].getMonth() === columns[columns.length - 1].getMonth()
+                  ? `${String(columns[0].getDate()).padStart(2, '0')}-${String(columns[columns.length - 1].getDate()).padStart(2, '0')} ${columns[columns.length - 1].toLocaleDateString(locale, { month: 'long', year: 'numeric' })}`
+                  : `${columns[0].toLocaleDateString(locale, { day: '2-digit', month: 'short' })} – ${columns[columns.length - 1].toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })}`}
+            </h2>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {STUDIO_FILTERS.map(f => {
+                const on = studioFilter === f
+                return (
+                  <button key={f} onClick={() => setStudioFilter(f)}
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-[5px] text-[11.5px] font-medium transition ${on ? 'bg-[#111] text-white' : 'bg-[#f3f3f3] text-[#555] hover:bg-[#ebebeb]'}`}>
+                    {on && <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white text-[#111]"><Check size={9} strokeWidth={3.2} /></span>}
+                    {f === 'all' ? sc.all : t.st[f]}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── TOOLBAR ── */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ededec] px-6 py-3">
+      {/* studio: the same controls, but small and quiet like the chips above */}
+      {studio && <style>{`.studio-tb button{font-size:12.5px!important}.studio-tb .rounded-full{padding-top:5px!important;padding-bottom:5px!important}.studio-tb .h-9{height:30px!important}.studio-tb .w-9{width:30px!important}.studio-tb .min-w-\[150px\]{min-width:120px!important}`}</style>}
+      <div className={`flex flex-wrap items-center justify-between gap-3 px-6 ${studio ? 'studio-tb py-2.5' : 'border-b border-[#ededec] py-3'}`}>
         <div className="flex items-center gap-2.5">
           <button onClick={() => jumpTo(now)} className="rounded-full border border-[#e9e9e7] px-4 py-2 text-[14px] font-semibold text-[#37352f] transition hover:bg-[#f7f7f5]">{t.today}</button>
 
@@ -743,10 +844,16 @@ export default function CalendarPage() {
           {/* ═══ DAY / 3 DAYS / WEEK ═══ */}
           {view !== 'month' && (
             <>
-              <div className="flex border-b border-[#ededec]">
+              <div className={`flex border-b ${studio ? 'border-[#efefef] border-t' : 'border-[#ededec]'}`}>
                 <div className="w-16 flex-shrink-0" />
                 {columns.map(d => {
                   const isToday = toKey(d) === todayKey
+                  if (studio) return (
+                    <button key={toKey(d)} onClick={() => { setAnchor(d); setView('day') }}
+                      className={`min-w-0 flex-1 border-l border-[#efefef] py-[7px] text-center text-[11.5px] font-medium transition ${isToday ? 'bg-[#111] text-white' : 'text-[#555] hover:bg-[#fafafa]'}`}>
+                      {d.getDate()} - {d.toLocaleDateString(locale, { weekday: 'short' })}
+                    </button>
+                  )
                   return (
                     <button key={toKey(d)} onClick={() => { setAnchor(d); setView('day') }} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 border-l border-[#ededec] py-2 transition hover:bg-[#fafafa]">
                       <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9b9a97]">{d.toLocaleDateString(locale, { weekday: 'short' })}</span>
@@ -768,6 +875,25 @@ export default function CalendarPage() {
                 </div>
                 {columns.map(renderTimeColumn)}
               </div>
+              {studio && (
+                // round pencil button under each day: add an appointment on that day (colour of its first booking)
+                <div className="flex border-t border-[#f2f2f2] py-2">
+                  <div className="w-16 flex-shrink-0" />
+                  {columns.map(d => {
+                    const first = (apptsByDay[toKey(d)] ?? []).find(a => !isBlock(a))
+                    const p = first ? pastelFor(first.services?.name ?? first.customer_name) : null
+                    return (
+                      <div key={toKey(d)} className="flex min-w-0 flex-1 justify-center">
+                        <button onClick={() => openSheet('appt', d)} aria-label={t.addAppt} title={t.addAppt}
+                          className="flex h-7 w-7 items-center justify-center rounded-full text-[#3a3a3a] transition hover:scale-105"
+                          style={{ background: p?.btn ?? '#f1f1f1' }}>
+                          <Pencil size={12} strokeWidth={2} />
+                        </button>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
             </>
           )}
         </div>
