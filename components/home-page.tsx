@@ -18,6 +18,7 @@ import FinalCta from '@/components/final-cta'
 import ClaimLink from '@/components/claim-link'
 import FaqList from '@/components/faq-list'
 import RulesRewritten from '@/components/rules-rewritten'
+import StatsStatement from '@/components/stats-statement'
 import FeatureAccordion from '@/components/feature-accordion'
 import HeroCalendar from '@/components/hero-calendar'
 import LangCurrencyPicker from '@/components/lang-currency-picker'
@@ -71,6 +72,9 @@ const SHOW_WHY_CHOOSE = false
 const SHOW_FINAL_CTA = false
 // 'Questions?' FAQ block on the homepage. Off: the FAQ lives on its own page (/faq), links point there.
 const SHOW_FAQ = false
+// quick facts: the editorial block (rosette, sentence, counting figures) instead of the plain
+// three-figure row; set to false to bring the old row back (StatsSection is kept)
+const SHOW_STATS_STATEMENT = true
 
 // Page background: 'white' = plain white (globals.css → .bg-plain), 'sky' = soft blue clouds with film grain (globals.css → .bg-sky), 'sand' = the older cream wash.
 const PAGE_BG = 'white' as 'white' | 'sky' | 'sand'
@@ -1129,7 +1133,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
       <RulesRewritten lng={lng} />
 
       {/* ══ STATS ══ */}
-      <StatsSection lng={lng} />
+      {SHOW_STATS_STATEMENT ? <StatsStatement lng={lng} stats={c.stats} /> : <StatsSection lng={lng} />}
 
       {/* ══ HOW IT WORKS ══ */}
       {/* Calendly-style expanding cards; the older step timeline is kept behind a flag */}
