@@ -339,6 +339,8 @@ export default function BookingLinkPage() {
           <div className="link-preview" dir="ltr" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 312, height: 640, borderRadius: 52, padding: 11, background: 'linear-gradient(145deg, #2a2a2e, #0f0f11)', boxShadow: '0 30px 60px rgba(30,30,60,0.28), inset 0 1px 0 rgba(255,255,255,0.15)' }}>
               <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: 42, overflow: 'hidden', background: '#ecebe8' }}>
+                {/* frosted strip under the status bar, so the page blurs as it scrolls under the clock and notch (like iOS) */}
+                <div aria-hidden style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 46, zIndex: 1, pointerEvents: 'none', background: 'linear-gradient(to bottom, rgba(20,20,24,0.32), rgba(20,20,24,0.14))', backdropFilter: 'blur(16px) saturate(1.4)', WebkitBackdropFilter: 'blur(16px) saturate(1.4)', borderBottom: '0.5px solid rgba(255,255,255,0.12)' }} />
                 {/* status bar + dynamic island, drawn over the page like on a real iPhone */}
                 <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 44, zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 24px 0 30px', color: '#fff', fontSize: 13, fontWeight: 600, pointerEvents: 'none', textShadow: '0 1px 3px rgba(0,0,0,0.25)' }}>
                   <span>9:41</span>

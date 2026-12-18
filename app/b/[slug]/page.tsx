@@ -366,6 +366,8 @@ export default function BookingPage() {
 
   return (
     <GlassBackdrop image={backdrop} accent={accent} plain={plain}>
+      {/* in the dashboard's phone preview: no scrollbar on the right, like a real phone */}
+      {inPreview && <style>{'html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'}</style>}
       {/* in the dashboard's phone preview (?preview=1) leave room for the status bar & notch */}
       <div dir={dir} lang={lang} style={{ width: '100%', maxWidth: 470, margin: '0 auto', padding: `${inPreview ? 62 : 22}px 14px 48px`, boxSizing: 'border-box', color: 'var(--fg)' }}>
 
