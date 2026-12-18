@@ -41,6 +41,9 @@ const input: React.CSSProperties = {
   border: '1px solid #e9e9e7', background: '#fff', fontSize: 15, color: '#37352f',
   outline: 'none', fontFamily: 'inherit',
 }
+// the Account block (email / new password) on this page; off since 2026-12-18
+const SHOW_ACCOUNT_SECTION = false
+
 const sectionLabel: React.CSSProperties = {
   fontSize: 12, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase',
   margin: '0 0 12px', padding: '0 4px', color: '#9b9a97',
@@ -239,8 +242,8 @@ export default function EditProfilePage() {
         </div>
       </section>
 
-      {/* Account */}
-      <section>
+      {/* Account (email + new password): hidden on the owner's request, kept for later. Password changes go through "forgot password" on the login page. */}
+      {SHOW_ACCOUNT_SECTION && <section>
         <p style={sectionLabel}>{tx('Account')}</p>
         <div style={card}>
           <div>
@@ -252,7 +255,7 @@ export default function EditProfilePage() {
             <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder={tx('Leave blank to keep current')} style={input} />
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Save */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
