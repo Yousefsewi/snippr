@@ -9,7 +9,7 @@ import Link from 'next/link'
 import { LanguageProvider, useLang } from '@/lib/i18n'
 import { CurrencyProvider } from '@/lib/currency'
 import { ThemeProvider, useTheme } from '@/lib/theme'
-import { Bell, Newspaper, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, LifeBuoy, MoreHorizontal, Link2, type LucideIcon, Gift } from 'lucide-react'
+import { Bell, Newspaper, Home, Calendar, Hourglass, Receipt, ListChecks, Blocks, PanelLeftClose, PanelLeftOpen, Scissors, User, CreditCard, Settings, HelpCircle, LogOut, Search, Clock, LifeBuoy, MoreHorizontal, Link2, type LucideIcon, Gift } from 'lucide-react'
 import NotificationOptIn from '@/components/notification-opt-in'
 import MobileTabBar from '@/components/mobile-tab-bar'
 import { useStored, writeStored } from '@/lib/use-stored'
@@ -19,7 +19,7 @@ import { ANNOUNCEMENTS, NEWS_READ_KEY, newsDate, newsLang, parseRead, txt } from
 import { L, SITE_LOCALE } from '@/lib/site-lang'
 
 const navIcons: Record<string, LucideIcon> = {
-  overview: Home, calendar: Calendar, waitlist: Hourglass, sales: Receipt, appointmentsNav: ListChecks, addons: Blocks, services: Scissors, profile: User,
+  overview: Home, calendar: Calendar, waitlist: Hourglass, sales: Receipt, appointmentsNav: ListChecks, addons: Blocks, services: Scissors, hours: Clock, profile: User,
 }
 const footerIcons: Record<string, LucideIcon> = {
   plansBilling: CreditCard, settings: Settings, help: HelpCircle,
@@ -33,6 +33,8 @@ const navItems = [
   { href: '/dashboard/sales',    key: 'sales' as const },
   { href: '/dashboard/addons',   key: 'addons' as const },
   { href: '/dashboard/services', key: 'services' as const },
+  // shop opening hours live on the profile edit page; this makes them easy to find
+  { href: '/dashboard/profile/edit#hours', key: 'hours' as const },
 ]
 
 const footerItems = [
@@ -231,7 +233,7 @@ function Chrome({ children }: { children: ReactNode }) {
           {studio && !collapsed && <p style={{ ...studioLabel, marginTop: 10 }}>{L(lang, { en: 'Main menu', nl: 'Hoofdmenu', de: 'Hauptmenü', tr: 'Ana menü', ar: 'القائمة الرئيسية' })}</p>}
           <nav style={{ display: 'flex', flexDirection: 'column', gap: studio ? 2 : 6 }}>
             {navItems.filter(item => item.key !== 'services' || servicesOn).map((item) => {
-              const isActive = pathname === item.href || (item.href === '/dashboard/addons' && (pathname.startsWith('/dashboard/addons') || pathname === '/dashboard/messages'))
+              const isActive = pathname === item.href.split('#')[0] || (item.href === '/dashboard/addons' && (pathname.startsWith('/dashboard/addons') || pathname === '/dashboard/messages'))
               const Icon = navIcons[item.key]
               return (
                 <Link key={item.href} href={item.href} style={navLink(isActive)}
@@ -420,7 +422,7 @@ function Chrome({ children }: { children: ReactNode }) {
             </Link>
           )}
           {footerItems.filter(() => !studio).map((item) => {
-            const isActive = pathname === item.href
+            const isActive = pathname === item.href.split('#')[0]
             const Icon = footerIcons[item.key]
             return (
               <Link key={item.href} href={item.href} style={{ ...navLink(isActive), fontSize: 14 }}
@@ -586,6 +588,7 @@ function Chrome({ children }: { children: ReactNode }) {
         more={[
           { href: '/dashboard/waitlist', label: t.waitlist, Icon: Hourglass },
           ...(servicesOn ? [{ href: '/dashboard/services', label: t.services, Icon: Scissors }] : []),
+          { href: '/dashboard/profile/edit#hours', label: t.hours, Icon: Clock },
           { href: '/dashboard/profile', label: t.profile, Icon: User },
           { href: '/dashboard/link', label: L(lang, { en: 'Booking link', nl: 'Boekingslink', de: 'Buchungslink', tr: 'Randevu linki', ar: 'رابط الحجز' }), Icon: Link2 },
           { href: '/dashboard/addons', label: t.addons, Icon: Blocks },

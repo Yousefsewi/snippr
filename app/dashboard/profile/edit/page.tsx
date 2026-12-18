@@ -95,6 +95,8 @@ export default function EditProfilePage() {
       try { const s = localStorage.getItem('snippr:hours'); if (s) localHours = JSON.parse(s) } catch {}
       setHours(dbHours || localHours || DEFAULT_HOURS)
       setLoading(false)
+      // opened from the "Opening hours" menu link: jump to the hours once the form is on screen
+      if (window.location.hash === '#hours') requestAnimationFrame(() => document.getElementById('hours')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     })()
   }, [router])
 
@@ -203,8 +205,8 @@ export default function EditProfilePage() {
         </div>
       </section>
 
-      {/* Working hours */}
-      <section>
+      {/* Working hours (the sidebar's "Opening hours" link jumps here via #hours) */}
+      <section id="hours" style={{ scrollMarginTop: 24 }}>
         <p style={sectionLabel}>{tx('Working hours')}</p>
         <div style={card}>
           {DAYS.map(({ key, label: dl }) => {
