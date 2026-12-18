@@ -1047,7 +1047,7 @@ export default function HomePage({ fixedLng, heroArt = 'dots' }: { fixedLng?: Si
               <span aria-hidden>→</span>
             </Link>
             {/* headline in the wordmark's blobby style (Bagel Fat One); Arabic keeps the old font, Bagel has no Arabic letters */}
-            <h1 className={`${lng === 'ar' ? serif.className : ''} leading-[0.95] whitespace-pre-line`} style={{ fontSize: 'clamp(44px, 8vw, 110px)', ...(lng === 'ar' ? { fontWeight: 600, letterSpacing: '-0.03em' } : { fontFamily: "'Bagel Fat One', var(--font-geist-sans), sans-serif", fontWeight: 400, letterSpacing: '-0.01em' }), color: SHOW_HERO_VIDEO ? '#f4efe7' : '#1d1d1f', textShadow: SHOW_HERO_VIDEO ? '0 8px 40px rgba(0,0,0,0.4)' : 'none' }}>
+            <h1 className={`${lng === 'ar' ? serif.className : ''} leading-[0.95] whitespace-pre-line`} style={{ fontSize: 'clamp(44px, 8vw, 110px)', ...(lng === 'ar' ? { fontWeight: 600, letterSpacing: '-0.03em' } : { fontFamily: "'Bagel Fat One', var(--font-geist-sans), sans-serif", fontWeight: 400, letterSpacing: '-0.01em', maxWidth: 'min(100%, 7.4em)' }), color: SHOW_HERO_VIDEO ? '#f4efe7' : '#1d1d1f', textShadow: SHOW_HERO_VIDEO ? '0 8px 40px rgba(0,0,0,0.4)' : 'none' }}>
               {c.heroBig}
             </h1>
             <p className="mt-6 max-w-md text-[16px] md:text-[18px] leading-relaxed" style={{ color: SHOW_HERO_VIDEO ? 'rgba(244,239,231,0.72)' : 'rgba(29,29,31,0.66)' }}>
