@@ -31,6 +31,9 @@ const BUTTON: Record<SiteLng, string> = {
 const N = 54
 const r3 = (n: number) => Math.round(n * 1000) / 1000 // same digits on server and browser
 const R = 47
+// rosette + the line above it: hidden on the owner's request (2026-12-18), kept for later
+const SHOW_ROSETTE = false
+
 function Rosette() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
@@ -125,8 +128,10 @@ export default function StatsStatement({ lng, stats }: { lng: SiteLng; stats: St
   return (
     <section className="relative overflow-hidden px-6 pb-6 pt-0" aria-label={L(lng, { en: 'Snippr in numbers', nl: 'Snippr in cijfers', de: 'Snippr in Zahlen', tr: 'Rakamlarla Snippr', ar: 'Snippr بالأرقام' })}>
       {/* the thin line through the middle: above the rosette, and under the button */}
-      <div aria-hidden className="mx-auto h-[110px] w-px" style={{ background: 'linear-gradient(to bottom, transparent, rgba(29,29,31,0.16))' }} />
-      <div className="-mt-3"><Rosette /></div>
+      {SHOW_ROSETTE ? <>
+        <div aria-hidden className="mx-auto h-[110px] w-px" style={{ background: 'linear-gradient(to bottom, transparent, rgba(29,29,31,0.16))' }} />
+        <div className="-mt-3"><Rosette /></div>
+      </> : <div aria-hidden className="h-16" />}
 
       <Sentence lng={lng} />
 
