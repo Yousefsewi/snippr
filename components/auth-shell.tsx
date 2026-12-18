@@ -14,7 +14,7 @@ export function AuthShell({ heading, subtext, children }: { heading: string; sub
       <div className="grid w-full max-w-[min(1400px,94vw,calc((100vh_-_48px)*2))] grid-cols-1 gap-4 rounded-[40px] bg-white p-3 text-[#111] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25),0_2px_6px_rgba(0,0,0,0.04)] sm:p-4 lg:grid-cols-2 2xl:rounded-[48px] 2xl:p-5">
         <div className="relative aspect-[16/9] overflow-hidden rounded-[30px] bg-[#e9e9ee] lg:aspect-square 2xl:rounded-[36px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/auth-fog.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img src="/auth-field.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
         </div>
 
         <section className="flex flex-col items-center justify-center px-4 py-10 sm:px-10 lg:py-6">

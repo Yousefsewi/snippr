@@ -11,7 +11,7 @@ import SignupPrivacyNotice from '@/components/signup-privacy-notice'
 import { AUTH_COPY, useAuthLng } from '@/lib/auth-copy'
 import GoogleButton from '@/components/google-button'
 
-// Left panel: the misty field photo (public/auth-fog.jpg). Set to true for the 3D artwork instead.
+// Left panel: the pink field photo (public/auth-field.jpg, chosen 2026-12-18; the old misty public/auth-fog.jpg is kept). Set to true for the 3D artwork instead.
 const SHOW_3D_ART = false;
 
 
@@ -97,7 +97,7 @@ export function Auth5({
         <div className="relative aspect-[16/9] overflow-hidden rounded-[30px] bg-[#e9e9ee] lg:aspect-square 2xl:rounded-[36px]">
           {SHOW_3D_ART ? <AuthArt /> : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src="/auth-fog.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/auth-field.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_62%]" />
           )}
         </div>
 
